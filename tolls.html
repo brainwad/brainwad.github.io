@@ -133,7 +133,7 @@
     <script src="js-colormaps.js"></script>
     <script>
         // From https://opendata.transport.nsw.gov.au/data/dataset/toll-calculator-api/resource/31b8e2c2-0189-4742-9aa4-da162afca2ee. Cannot be loaded on the fly due to CORS :(
-        var toll_data;
+        var toll_data = null;
         fetch("./tolls.json").then(async (r) => toll_data = await r.json());
 
         var handle_enter = ({ key }) => { if (key === "Enter" && document.getElementById("to").value) { stop(); go(); } }
@@ -208,82 +208,186 @@
         var searchService = platform.getSearchService();
         var routingService = platform.getRoutingService(null, 8);
 
-        var from;
-        var to;
-        var bounding_box;
+        const MAX_CONCURRENT_REQUESTS = 3;
+        const MIN_DISPATCH_INTERVAL_MS = 200;
+        const MAX_RETRIES = 3;
+        const AUTO_REQUEST_LIMIT = 40;
+        const RESUME_INCREMENT = 20;
+        const MAX_AVOID_SEGMENTS = 250;
+        const GANTRY_CLUSTER_DISTANCE_M = 550;
+        const MIN_REFINEMENT_FRONTIER_GAP = 1.0;
+        const MIN_REFINEMENT_ROAD_TOLL = 1.5;
+
+        var from = null;
+        var to = null;
+        var bounding_box = null;
         var routes = [];
         var frontier_routes = [];
-        var tried_avoids = [];
-        var pending_requests = [];
+        var subsumption_cache = [];
+        var tried_avoid_keys = new Set();
+        var coarse_queue = [];
+        var refinement_queue = [];
+        var refined_polylines = new Set();
+        var best_toll_free_duration = Infinity;
         var request_limit = 0;
         var initiated_requests = 0;
-        var successful_requests = 0;
-        var start_time;
-        var recent_route_responses = [];
+        var completed_requests = 0;
+        var skipped_requests = 0;
+        var in_flight_requests = 0;
+        var coarse_in_flight = 0;
+        var last_dispatch_time = 0;
+        var dispatch_timer = null;
+        var start_time = null;
 
         var stop = function () {
+            if (dispatch_timer) {
+                clearTimeout(dispatch_timer);
+                dispatch_timer = null;
+            }
             start_time = null;
             from = null;
             to = null;
             bounding_box = null;
-            tried_avoids = [];
-            recent_route_responses = [];
-            document.getElementById("resume-button").setAttribute("hidden","");
+            coarse_queue = [];
+            refinement_queue = [];
+            in_flight_requests = 0;
+            coarse_in_flight = 0;
+            document.getElementById("resume-button").setAttribute("hidden", "");
             document.getElementById("go-button").removeAttribute("hidden");
         }
 
         var resume = function () {
-            request_limit += 10;
+            request_limit += RESUME_INCREMENT;
             process_pending_requests();
+            render_progress();
+        }
+
+        function handle_autosuggest_error(err, expected_start_time) {
+            if (start_time !== expected_start_time) return;
+            alert(err);
+            stop();
+        }
+
+        function start_route_search(expected_start_time) {
+            if (start_time !== expected_start_time) return;
+            searchService.autosuggest({ q: document.getElementById("from").value, at: '-33.85,151' }, (result) => {
+                if (start_time !== expected_start_time) return;
+                if (!result.items || !result.items.length) {
+                    handle_autosuggest_error("Couldn't find origin address", expected_start_time);
+                    return;
+                }
+                from = result.items[0];
+                document.getElementById("from").value = from.title;
+                searchService.autosuggest({ q: document.getElementById("to").value, at: '-33.85,151' }, (result) => {
+                    if (start_time !== expected_start_time) return;
+                    if (!result.items || !result.items.length) {
+                        handle_autosuggest_error("Couldn't find destination address", expected_start_time);
+                        return;
+                    }
+                    to = result.items[0];
+                    document.getElementById("to").value = to.title;
+                    dispatch_route_request({ features: ["tollRoad"], stage: "coarse" });
+                    dispatch_route_request({ stage: "coarse" });
+                    render_progress();
+                }, (err) => handle_autosuggest_error(err, expected_start_time));
+            }, (err) => handle_autosuggest_error(err, expected_start_time));
         }
 
         var go = function () {
+            if (dispatch_timer) {
+                clearTimeout(dispatch_timer);
+                dispatch_timer = null;
+            }
             document.getElementById("progress").innerHTML = "";
             document.getElementById("results").innerHTML = "";
             document.getElementById("graph").style = "display: none";
-            document.getElementById("go-button").setAttribute("hidden","");
+            document.getElementById("go-button").setAttribute("hidden", "");
             document.getElementById("resume-button").setAttribute("disabled", "");
             document.getElementById("resume-button").removeAttribute("hidden");
             background_polylines.removeAll();
             frontier_polylines.removeAll();
             bounding_box = null;
             routes = [];
+            frontier_routes = [];
+            subsumption_cache = [];
+            tried_avoid_keys = new Set([""]);
+            coarse_queue = [];
+            refinement_queue = [];
+            refined_polylines = new Set();
+            best_toll_free_duration = Infinity;
             initiated_requests = 0;
-            successful_requests = 0;
-            request_limit = 10;
-            pending_requests = [];
+            completed_requests = 0;
+            skipped_requests = 0;
+            in_flight_requests = 0;
+            coarse_in_flight = 0;
+            last_dispatch_time = 0;
+            request_limit = AUTO_REQUEST_LIMIT;
             start_time = new Date();
+            const expected_start_time = start_time;
 
-            continuation = function () {
-                searchService.autosuggest({ q: document.getElementById("from").value, at: '-33.85,151' }, (result) => {
-                    from = result.items[0];
-                    document.getElementById("from").value = from.title;
-                    searchService.autosuggest({ q: document.getElementById("to").value, at: '-33.85,151' }, (result) => {
-                        to = result.items[0];
-                        document.getElementById("to").value = to.title;
-                        tried_avoids = [[]];
-                        routes = [];
-                        calculateRoute({ features: ["tollRoad"] });
-                        calculateRoute({});
-                    }, alert);
-                }, alert);
-            }
             if (document.getElementById("from").value && document.getElementById("to").value) {
-                continuation()
+                start_route_search(expected_start_time);
             } else if (document.getElementById("to").value) {
                 document.getElementById("from").placeholder = "Geolocating..."
                 navigator.geolocation.getCurrentPosition(
-                    (position) => { document.getElementById("from").value = `${position.coords.latitude.toFixed(7)}, ${position.coords.longitude.toFixed(7)}`; continuation() },
-                    (error) => { document.getElementById("from").placeholder = error.message },
+                    (position) => {
+                        document.getElementById("from").value = `${position.coords.latitude.toFixed(7)}, ${position.coords.longitude.toFixed(7)}`;
+                        start_route_search(expected_start_time);
+                    },
+                    (error) => { document.getElementById("from").placeholder = error.message; stop(); },
                     { enableHighAccuracy: true }
                 );
             } else {
-                document.getElementById("to").placeholder = "enter a destination :)"
+                document.getElementById("to").placeholder = "enter a destination :)";
+                stop();
             }
         }
 
-        async function calculateRoute(avoid) {
+        function is_retryable_error(error) {
+            const status = error?.cause?.status ?? error?.status;
+            if (status === 429 || (status >= 500 && status < 600)) return true;
+            if (status === undefined && !error?.cause?.error && !error?.cause?.title) return true;
+            return false;
+        }
+
+        function dispatch_route_request(avoid) {
             initiated_requests += 1;
+            in_flight_requests += 1;
+            if (avoid.stage === "coarse") {
+                coarse_in_flight += 1;
+            }
+            last_dispatch_time = Date.now();
+            calculateRoute(avoid);
+        }
+
+        function attempt_route_request(params, avoid, expected_start_time, attempt = 0) {
+            if (!start_time || start_time !== expected_start_time) return;
+            routingService.calculateRoute(params, (result) => {
+                if (!start_time || start_time !== expected_start_time) return;
+                if (!result.routes || !result.routes.length) {
+                    console.warn("No route found for avoid", avoid, result.notices);
+                    finish_request(avoid, null);
+                    return;
+                }
+                let route = result.routes[0].sections[0];
+                route.start_time = start_time;
+                route.avoid = avoid;
+                finish_request(avoid, route);
+            }, (error) => {
+                if (!start_time || start_time !== expected_start_time) return;
+                if (attempt < MAX_RETRIES && is_retryable_error(error)) {
+                    const delay = 500 * (2 ** attempt) + Math.random() * 250;
+                    console.warn(`Retrying route request (${attempt + 1}/${MAX_RETRIES}) in ${Math.round(delay)}ms:`, error);
+                    setTimeout(() => attempt_route_request(params, avoid, expected_start_time, attempt + 1), delay);
+                } else {
+                    console.warn("Route request failed:", error, avoid);
+                    finish_request(avoid, null);
+                }
+            });
+        }
+
+        function calculateRoute(avoid) {
+            const expected_start_time = start_time;
             var params = {
                 'origin': `${from.position.lat},${from.position.lng}`,
                 'destination': `${to.position.lat},${to.position.lng}`,
@@ -293,48 +397,13 @@
                 'transportMode': 'car',
                 'units': 'metric',
             };
-            if (avoid.hasOwnProperty("features")) {
+            if (avoid.features && avoid.features.length) {
                 params = Object.assign(params, { 'avoid[features]': avoid.features });
             }
-            if (avoid.hasOwnProperty("segments")) {
+            if (avoid.segments && avoid.segments.length) {
                 params = Object.assign(params, { 'avoid[segments]': avoid.segments });
             }
-            var make_request = async () => {
-                await new Promise(resolve => {
-                    const expected_start_time = start_time;
-                    recent_route_responses = recent_route_responses.filter(x => Date.now() - x.time < 10000);
-                    const error_ratio = recent_route_responses.filter(x => !x.ok).length / Math.max(1, recent_route_responses.filter(x => x.ok).length);
-                    const sleep_time = 1 / 10 * error_ratio;
-                    console.log(`Sleeping before computing route for ${sleep_time} seconds`);
-                    setTimeout(() => {
-                        if (start_time && start_time == expected_start_time) {
-                            resolve()
-                        } else {
-                            throw new Error("route request is stale after sleep")
-                        }
-                    }, sleep_time * 1000)
-                });
-                const expected_start_time = start_time;
-                routingService.calculateRoute(params, (result) => {
-                    if (!start_time || start_time != expected_start_time) {
-                        throw new Error("route response is stale")
-                    }
-                    if (!result.routes.length) {
-                        throw new Error("route response is empty", { cause: result })
-                    }
-                    recent_route_responses.push({ time: Date.now(), ok: true });
-                    let route = result.routes[0].sections[0];
-                    route.start_time = start_time;
-                    route.avoid = avoid;
-                    handle_route(route)
-                }, async (error) => {
-                    if (start_time && start_time.getTime() < Date.now()) {
-                        recent_route_responses.push({ time: Date.now(), ok: false });
-                        make_request();
-                    }
-                });
-            };
-            make_request();
+            attempt_route_request(params, avoid, expected_start_time, 0);
         }
 
         function is_fixed_rate_tollway(name) {
@@ -557,11 +626,212 @@
             }
         }
 
+        function point_to_segment_dist_sq(px, py, ax, ay, bx, by) {
+            const vx = bx - ax;
+            const vy = by - ay;
+            const vv = vx * vx + vy * vy;
+            if (vv === 0) {
+                return (px - ax) ** 2 + (py - ay) ** 2;
+            }
+            const t = Math.max(0, Math.min(1, ((px - ax) * vx + (py - ay) * vy) / vv));
+            const cx = ax + t * vx;
+            const cy = ay + t * vy;
+            return (px - cx) ** 2 + (py - cy) ** 2;
+        }
+
+        function span_dist_sq_to_point(span, lat, lng) {
+            if (!span.shape || span.shape.length < 3) return Infinity;
+            if (span.shape.length === 3) {
+                return (span.shape[0] - lat) ** 2 + (span.shape[1] - lng) ** 2;
+            }
+            let best = Infinity;
+            for (let i = 3; i < span.shape.length; i += 3) {
+                const d = point_to_segment_dist_sq(
+                    lat, lng,
+                    span.shape[i - 3], span.shape[i - 2],
+                    span.shape[i], span.shape[i + 1]
+                );
+                if (d < best) best = d;
+            }
+            return best;
+        }
+
+        function closest_span_to_point(spans, lat, lng) {
+            let best_span = spans[0];
+            let best_index = 0;
+            let best_dist_sq = Infinity;
+            for (let i = 0; i < spans.length; i++) {
+                const span = spans[i];
+                const d = span_dist_sq_to_point(span, lat, lng);
+                if (d < best_dist_sq) {
+                    best_dist_sq = d;
+                    best_span = span;
+                    best_index = i;
+                }
+            }
+            return { span: best_span, index: best_index, dist_sq: best_dist_sq };
+        }
+
+        function middle_span_by_length(spans) {
+            const total = spans.reduce((acc, s) => acc + (s.length || 0), 0);
+            if (total === 0) return spans[Math.floor(spans.length / 2)];
+            const half = total / 2;
+            let acc = 0;
+            for (const span of spans) {
+                acc += (span.length || 0);
+                if (acc >= half) return span;
+            }
+            return spans[Math.floor(spans.length / 2)];
+        }
+
+        function cluster_gantry_spans(spans, motorway_toll_data) {
+            if (!spans || !spans.length || !motorway_toll_data || !motorway_toll_data.gantries) return [];
+            const span_mid_dists = [];
+            let cumulative_dist = 0;
+            for (const span of spans) {
+                const len = span.length || 0;
+                span_mid_dists.push(cumulative_dist + len / 2);
+                cumulative_dist += len;
+            }
+            const matches = [];
+            for (const gantry of motorway_toll_data.gantries) {
+                const { index, dist_sq } = closest_span_to_point(spans, gantry.latitude, gantry.longitude);
+                if (dist_sq < 2.5e-5) {
+                    matches.push({ index, dist: span_mid_dists[index] });
+                }
+            }
+            if (!matches.length) return [];
+            matches.sort((a, b) => a.index - b.index);
+            const midpoint_spans = [];
+            let cluster_start_idx = matches[0].index;
+            let cluster_start_dist = matches[0].dist;
+            let cluster_end_idx = matches[0].index;
+            for (let i = 1; i < matches.length; i++) {
+                if (matches[i].dist - cluster_start_dist <= GANTRY_CLUSTER_DISTANCE_M) {
+                    cluster_end_idx = matches[i].index;
+                } else {
+                    midpoint_spans.push(middle_span_by_length(spans.slice(cluster_start_idx, cluster_end_idx + 1)));
+                    cluster_start_idx = matches[i].index;
+                    cluster_start_dist = matches[i].dist;
+                    cluster_end_idx = matches[i].index;
+                }
+            }
+            midpoint_spans.push(middle_span_by_length(spans.slice(cluster_start_idx, cluster_end_idx + 1)));
+            return midpoint_spans;
+        }
+
+        function sample_road_avoid_segments(spans, motorway_toll_data) {
+            if (!spans || !spans.length) return [];
+            const unique_all = Array.from(new Set(spans.map(s => s.segmentRef)));
+            if (unique_all.length <= 10) {
+                return unique_all;
+            }
+            const selected = new Set([
+                spans[0].segmentRef,
+                spans[spans.length - 1].segmentRef,
+            ]);
+            for (const span of cluster_gantry_spans(spans, motorway_toll_data)) {
+                selected.add(span.segmentRef);
+            }
+            let dist_since_last = 0;
+            for (const span of spans) {
+                if (selected.has(span.segmentRef)) {
+                    dist_since_last = 0;
+                } else {
+                    dist_since_last += (span.length || 0);
+                    if (dist_since_last >= 1000) {
+                        selected.add(span.segmentRef);
+                        dist_since_last = 0;
+                    }
+                }
+            }
+            return Array.from(selected);
+        }
+
+        function get_whole_road_avoid_segments(road, motorway_toll_data) {
+            if (!road.spans || !road.spans.length) return [];
+            if (road.name == "Northconnex") {
+                return [middle_span_by_length(road.spans).segmentRef];
+            }
+            if ([
+                "Bradfield Hwy",
+                "Cahill Expy",
+                "Sydney Harbour Tunnel",
+                "Lane Cove Tunnel",
+                "Falcon St (ramp)",
+                "Cross City Tunnel",
+            ].includes(road.name)) {
+                if (road.gantry) {
+                    return [closest_span_to_point(road.spans, road.gantry.latitude, road.gantry.longitude).span.segmentRef];
+                }
+                return [middle_span_by_length(road.spans).segmentRef];
+            }
+            return sample_road_avoid_segments(road.spans, motorway_toll_data);
+        }
+
+        function get_trim_avoid_segments(road, motorway_toll_data) {
+            if (is_fixed_rate_tollway(road.name) || !road.spans || road.spans.length <= 1) {
+                return [];
+            }
+            const raw_trims = [];
+            if (motorway_toll_data && motorway_toll_data.chargeType == "Distance" && road.distance > 15000) {
+                // Binary half-splitting jumps past distance toll caps (e.g. M7/WCX) in O(log k) calls.
+                const mid_span = middle_span_by_length(road.spans);
+                const mid_idx = Math.max(1, Math.min(road.spans.length - 1, road.spans.indexOf(mid_span)));
+                raw_trims.push(sample_road_avoid_segments(road.spans.slice(0, mid_idx), motorway_toll_data));
+                raw_trims.push(sample_road_avoid_segments(road.spans.slice(mid_idx), motorway_toll_data));
+            } else {
+                raw_trims.push([road.spans[0].segmentRef]);
+                raw_trims.push([road.spans[road.spans.length - 1].segmentRef]);
+                if (road.name == "M2 Hills Mtwy" && road.gantry) {
+                    raw_trims.push([closest_span_to_point(road.spans, road.gantry.latitude, road.gantry.longitude).span.segmentRef]);
+                }
+            }
+            const whole_key = [...(road.whole_avoid_segments || [])].sort().join(",");
+            const seen = new Set(["", whole_key]);
+            const trims = [];
+            for (const segs of raw_trims) {
+                const sorted = Array.from(new Set(segs)).sort();
+                const key = sorted.join(",");
+                if (!seen.has(key)) {
+                    seen.add(key);
+                    trims.push(sorted);
+                }
+            }
+            return trims;
+        }
+
+        function finalize_toll_road(toll_road, exit_name) {
+            toll_road.exit = exit_name;
+            // Special case for Falcon St southbound e-ramp, which has no name at all
+            if ((toll_road.name == "Warringah Fwy" && toll_road.exit == "Falcon St") ||
+                (!toll_road.name && toll_road.entry == "Falcon St" && toll_road.exit == "Warringah Fwy")) {
+                toll_road.name = "Falcon St (ramp)"
+            }
+            // Special case for M4 East Parramatta Rd - there are 2 exits, the old one and the new one.
+            if (toll_road.name == "Westconnex" && toll_road.spans.filter(x => x.flags.includes("tunnel")).length) {
+                if (toll_road.exit == "Parramatta Rd") {
+                    toll_road.exit += " (tunnel)"
+                }
+                if (toll_road.entry == "Parramatta Rd") {
+                    toll_road.entry += " (tunnel)"
+                }
+            }
+
+            toll_road.shape = toll_road.spans.flatMap(s => s.shape || [])
+
+            // Special cases for short sections of M5 East just after M8; M2 just before Lane Cove Tunnel; free part of Rozelle Interchange
+            return !(toll_road.name == "M5 East Mtwy" && (toll_road.entry == "Westconnex" || toll_road.exit == "Westconnex")) &&
+                !(toll_road.name == "M2 Hills Mtwy" && toll_road.entry == "Epping Rd") &&
+                !(toll_road.name == "Westconnex" && (toll_road.entry == "Iron Cove Link Tunnel" || toll_road.exit == "Iron Cove Link Tunnel"));
+        }
+
         function calculate_tolls(route) {
             let toll_roads = [];
-            let last_roadName;
+            let last_roadName = null;
             let current_toll_road = null;
             let mid_toll_split = false;
+
             for (let span of route.spans) {
                 // fix blank exits
                 if (toll_roads.length && toll_roads[toll_roads.length - 1].exit == "" && span.roadName) {
@@ -569,37 +839,7 @@
                 }
                 if (current_toll_road && (!span.flags.includes("tollRoad") || (span.roadName && current_toll_road.name && span.roadName != current_toll_road.name))) {
                     mid_toll_split = span.flags.includes("tollRoad");
-
-                    current_toll_road.exit = span.roadName;
-                    // Special case for Falcon St southbound e-ramp, which has no name at all
-                    if ((current_toll_road.name == "Warringah Fwy" && current_toll_road.exit == "Falcon St") ||
-                        (!current_toll_road.name && current_toll_road.entry == "Falcon St" && current_toll_road.exit == "Warringah Fwy")) {
-                        current_toll_road.name = "Falcon St (ramp)"
-                    }
-                    // Special case for M4 East Parramatta Rd - there are 2 exits, the old one and the new one.
-                    if (current_toll_road.name == "Westconnex" && current_toll_road.spans.filter(x => x.flags.includes("tunnel")).length) {
-                        if (current_toll_road.exit == "Parramatta Rd") {
-                            current_toll_road.exit += " (tunnel)"
-                        }
-                        if (current_toll_road.entry == "Parramatta Rd") {
-                            current_toll_road.entry += " (tunnel)"
-                        }
-                    }
-
-                    // fixed rate toll roads have an optimisation to block the whole road at once.
-                    // variable rate ones try that, plus just blocking the start or end link.
-                    if (is_fixed_rate_tollway(current_toll_road.name)) {
-                        current_toll_road.key_spans = [current_toll_road.spans]
-                    } else {
-                        current_toll_road.key_spans = [current_toll_road.spans, current_toll_road.spans.slice(0, 1), current_toll_road.spans.slice(current_toll_road.spans.length - 1)]
-                    }
-
-                    current_toll_road.shape = current_toll_road.spans.flatMap(s => s.shape)
-
-                    // Special cases for short sections of M5 East just after M8; M2 just before Lane Cove Tunnel; free part of Rozelle Interchange
-                    if (!(current_toll_road.name == "M5 East Mtwy" && (current_toll_road.entry == "Westconnex" || current_toll_road.exit == "Westconnex")) &&
-                        !(current_toll_road.name == "M2 Hills Mtwy" && current_toll_road.entry == "Epping Rd") &&
-                        !(current_toll_road.name == "Westconnex" && (current_toll_road.entry == "Iron Cove Link Tunnel" || current_toll_road.exit == "Iron Cove Link Tunnel"))) {
+                    if (finalize_toll_road(current_toll_road, span.roadName)) {
                         toll_roads.push(current_toll_road);
                     }
                     current_toll_road = null;
@@ -628,61 +868,75 @@
                     last_roadName = span.roadName;
                 }
             }
-            if (current_toll_road) {
+            if (current_toll_road && finalize_toll_road(current_toll_road, "")) {
                 toll_roads.push(current_toll_road);
             }
             route.toll_roads = toll_roads;
             route.toll = 0;
             for (var road of toll_roads) {
+                let motorway_toll_data = null;
                 try {
                     switch (road.name) {
                         case "Bradfield Hwy":
                         case "Cahill Expy":
-                            var time = infer_timed_gantry_time(get_toll_data_for("SHB"), road, 1e-5);
+                            motorway_toll_data = get_toll_data_for("SHB");
+                            var time = infer_timed_gantry_time(motorway_toll_data, road, 1e-5);
                             if (time) {
-                                road.toll = get_timed_toll_at(get_toll_data_for("SHB"), time[0], time[1]);
+                                road.toll = get_timed_toll_at(motorway_toll_data, time[0], time[1]);
                             }
                             break;
                         case "Cross City Tunnel":
-                            road.toll = get_fixed_toll_at(get_toll_data_for("CCT"), infer_fixed_gantry(get_toll_data_for("CCT"), road).gantryRef);
+                            motorway_toll_data = get_toll_data_for("CCT");
+                            road.toll = get_fixed_toll_at(motorway_toll_data, infer_fixed_gantry(motorway_toll_data, road).gantryRef);
                             break;
                         case "Eastern Distributor":
-                            road.toll = get_fixed_toll_at(get_toll_data_for("ED"), infer_fixed_gantry(get_toll_data_for("ED"), road).gantryRef);
+                            motorway_toll_data = get_toll_data_for("ED");
+                            road.toll = get_fixed_toll_at(motorway_toll_data, infer_fixed_gantry(motorway_toll_data, road).gantryRef);
                             break;
                         case "Falcon St (ramp)":
-                            road.toll = get_fixed_toll_at(get_toll_data_for("LCT"), infer_fixed_gantry(get_toll_data_for("LCT"), road).gantryRef);
+                            motorway_toll_data = get_toll_data_for("LCT");
+                            road.toll = get_fixed_toll_at(motorway_toll_data, infer_fixed_gantry(motorway_toll_data, road).gantryRef);
                             break;
                         case "Lane Cove Tunnel":
-                            road.toll = get_fixed_toll_at(get_toll_data_for("LCT"), infer_fixed_gantry(get_toll_data_for("LCT"), road).gantryRef);
+                            motorway_toll_data = get_toll_data_for("LCT");
+                            road.toll = get_fixed_toll_at(motorway_toll_data, infer_fixed_gantry(motorway_toll_data, road).gantryRef);
                             break;
                         case "M2 Hills Mtwy":
-                            road.toll = get_fixed_toll_at(get_toll_data_for("M2"), infer_fixed_highest_toll_gantry(get_toll_data_for("M2"), road, 2e-4).gantryRef);
+                            motorway_toll_data = get_toll_data_for("M2");
+                            road.toll = get_fixed_toll_at(motorway_toll_data, infer_fixed_highest_toll_gantry(motorway_toll_data, road, 2e-4).gantryRef);
                             break;
                         case "Northconnex":
-                            road.toll = get_fixed_toll_at(get_toll_data_for("NCX"), infer_fixed_gantry(get_toll_data_for("NCX"), road).gantryRef);
+                            motorway_toll_data = get_toll_data_for("NCX");
+                            road.toll = get_fixed_toll_at(motorway_toll_data, infer_fixed_gantry(motorway_toll_data, road).gantryRef);
                             break;
                         case "South Western Mtwy":
-                            road.toll = get_fixed_toll_at(get_toll_data_for("M5"), infer_fixed_gantry(get_toll_data_for("M5"), road).gantryRef);
+                            motorway_toll_data = get_toll_data_for("M5");
+                            road.toll = get_fixed_toll_at(motorway_toll_data, infer_fixed_gantry(motorway_toll_data, road).gantryRef);
                             break;
                         case "Sydney Harbour Tunnel":
-                            var time = infer_timed_gantry_time(get_toll_data_for("SHT"), road, 1e-5);
+                            motorway_toll_data = get_toll_data_for("SHT");
+                            var time = infer_timed_gantry_time(motorway_toll_data, road, 1e-5);
                             if (time) {
-                                road.toll = get_timed_toll_at(get_toll_data_for("SHT"), time[0], time[1]);
+                                road.toll = get_timed_toll_at(motorway_toll_data, time[0], time[1]);
                             }
                             break;
                         case "M5 East Mtwy":
                         case "Westconnex":
-                            var gantries = infer_distance_gantries(get_toll_data_for("WCX"), road);
-                            road.toll = get_distance_toll_between(get_toll_data_for("WCX"), gantries[0].gantryRef, gantries[1].gantryRef);
+                            motorway_toll_data = get_toll_data_for("WCX");
+                            var gantries = infer_distance_gantries(motorway_toll_data, road);
+                            road.toll = get_distance_toll_between(motorway_toll_data, gantries[0].gantryRef, gantries[1].gantryRef);
                             break;
                         case "Westlink M7":
-                            var gantries = infer_distance_gantries(get_toll_data_for("M7"), road);
-                            road.toll = get_distance_toll_between(get_toll_data_for("M7"), gantries[0].gantryRef, gantries[1].gantryRef);
+                            motorway_toll_data = get_toll_data_for("M7");
+                            var gantries = infer_distance_gantries(motorway_toll_data, road);
+                            road.toll = get_distance_toll_between(motorway_toll_data, gantries[0].gantryRef, gantries[1].gantryRef);
                             break;
                     }
                 } catch { }
                 if (road.toll) {
                     route.toll += road.toll;
+                    road.whole_avoid_segments = get_whole_road_avoid_segments(road, motorway_toll_data);
+                    road.trim_avoid_segments = get_trim_avoid_segments(road, motorway_toll_data);
                 }
             }
         }
@@ -737,51 +991,239 @@
             }
         }
 
-        function handle_route(route) {
-            successful_requests += 1;
-            // Skip results that have the exact polylines seen before
-            if (routes.every(r => r.polyline != route.polyline)) {
-                decorate_spans(route);
-                calculate_tolls(route);
-                calculate_fuel(route);
-                route.background_polyline = new H.map.Polyline(H.geo.LineString.fromFlexiblePolyline(route.polyline), { style: { strokeColor: "#ffffff", lineWidth: 1 } });
-                routes.push(route);
-                background_polylines.addObject(route.background_polyline);
-                render_efficient_frontier();
-                for (road of route.toll_roads) {
-                    if (!road.toll) continue;
-                    for (spans of road.key_spans) {
-                        var new_avoid = Object.assign({}, route.avoid);
-                        if (!new_avoid.hasOwnProperty("segments")) {
-                            new_avoid = Object.assign(new_avoid, { 'segments': [] });
-                        }
-                        new_avoid.segments = new Set(new_avoid.segments);
-                        for (span of spans) {
-                            new_avoid.segments.add(span.segmentRef);
-                        }
-                        new_avoid.segments = Array.from(new_avoid.segments).sort();
-                        if (tried_avoids.every(a => !a || !arrayEquals(a.segments, new_avoid.segments))) {
-                            tried_avoids.push(new_avoid);
-                            pending_requests.push(new_avoid);
-                        }
+        function merge_sorted_segments(existing_segments, added_segments) {
+            const merged = new Set(existing_segments || []);
+            for (const seg of added_segments) {
+                merged.add(seg);
+            }
+            return Array.from(merged).sort();
+        }
+
+        function is_subsumed(candidate_segments) {
+            const cand_set = new Set(candidate_segments);
+            for (const entry of subsumption_cache) {
+                if (entry.avoid_segments.length > cand_set.size) continue;
+                let is_subset = true;
+                for (const seg of entry.avoid_segments) {
+                    if (!cand_set.has(seg)) {
+                        is_subset = false;
+                        break;
                     }
                 }
-                process_pending_requests();
+                if (!is_subset) continue;
+                let intersects = false;
+                for (const seg of candidate_segments) {
+                    if (entry.used_segments.has(seg)) {
+                        intersects = true;
+                        break;
+                    }
+                }
+                if (!intersects) {
+                    return true;
+                }
             }
+            return false;
+        }
+
+        function prune_queue(queue) {
+            const kept = [];
+            for (const req of queue) {
+                if (req.parent_duration >= best_toll_free_duration ||
+                    (req.stage === "refinement" && !frontier_routes.includes(req.parent_route)) ||
+                    is_subsumed(req.segments)) {
+                    skipped_requests += 1;
+                } else {
+                    kept.push(req);
+                }
+            }
+            return kept;
+        }
+
+        function enqueue_coarse_children(route) {
+            if (route.avoid.features || route.summary.duration >= best_toll_free_duration) {
+                return;
+            }
+            for (const road of route.toll_roads) {
+                if (!road.toll || !road.whole_avoid_segments || !road.whole_avoid_segments.length) continue;
+                const segments = merge_sorted_segments(route.avoid.segments, road.whole_avoid_segments);
+                if (segments.length > MAX_AVOID_SEGMENTS) {
+                    skipped_requests += 1;
+                    continue;
+                }
+                const key = segments.join(",");
+                if (tried_avoid_keys.has(key)) continue;
+                tried_avoid_keys.add(key);
+                if (is_subsumed(segments)) {
+                    skipped_requests += 1;
+                    continue;
+                }
+                coarse_queue.push({
+                    segments,
+                    parent_duration: route.summary.duration,
+                    stage: "coarse",
+                });
+            }
+        }
+
+        function maybe_enqueue_refinements() {
+            if (coarse_queue.length > 0 || coarse_in_flight > 0) {
+                return;
+            }
+            for (let i = 0; i < frontier_routes.length; i++) {
+                const route = frontier_routes[i];
+                if (route.avoid.features || route.toll <= 0 || route.summary.duration >= best_toll_free_duration) {
+                    continue;
+                }
+                if (refined_polylines.has(route.polyline)) {
+                    continue;
+                }
+                refined_polylines.add(route.polyline);
+                const next_money = (i + 1 < frontier_routes.length) ? frontier_routes[i + 1].money_cost : 0;
+                const frontier_gap = route.money_cost - next_money;
+                if (frontier_gap < MIN_REFINEMENT_FRONTIER_GAP) {
+                    continue;
+                }
+                for (const road of route.toll_roads) {
+                    if (!road.toll || road.toll < MIN_REFINEMENT_ROAD_TOLL || !road.trim_avoid_segments || !road.trim_avoid_segments.length) {
+                        continue;
+                    }
+                    for (const trim_segs of road.trim_avoid_segments) {
+                        const segments = merge_sorted_segments(route.avoid.segments, trim_segs);
+                        if (segments.length > MAX_AVOID_SEGMENTS) {
+                            skipped_requests += 1;
+                            continue;
+                        }
+                        const key = segments.join(",");
+                        if (tried_avoid_keys.has(key)) continue;
+                        tried_avoid_keys.add(key);
+                        if (is_subsumed(segments)) {
+                            skipped_requests += 1;
+                            continue;
+                        }
+                        refinement_queue.push({
+                            segments,
+                            parent_duration: route.summary.duration,
+                            parent_route: route,
+                            frontier_gap,
+                            road_toll: road.toll,
+                            stage: "refinement",
+                        });
+                    }
+                }
+            }
+        }
+
+        function finish_request(avoid, route) {
+            in_flight_requests = Math.max(0, in_flight_requests - 1);
+            if (avoid.stage === "coarse") {
+                coarse_in_flight = Math.max(0, coarse_in_flight - 1);
+            }
+            completed_requests += 1;
+            if (route) {
+                handle_route(route);
+            }
+            process_pending_requests();
             render_progress();
         }
 
+        function handle_route(route) {
+            const existing = routes.find(r => r.polyline == route.polyline);
+            if (existing) {
+                if (!route.avoid.features) {
+                    subsumption_cache.push({
+                        avoid_segments: route.avoid.segments || [],
+                        used_segments: existing.segmentSet,
+                        duration: existing.summary.duration,
+                    });
+                }
+                return;
+            }
+            decorate_spans(route);
+            route.segmentSet = new Set(route.spans.map(s => s.segmentRef));
+            if (!route.avoid.features) {
+                subsumption_cache.push({
+                    avoid_segments: route.avoid.segments || [],
+                    used_segments: route.segmentSet,
+                    duration: route.summary.duration,
+                });
+            }
+            calculate_tolls(route);
+            calculate_fuel(route);
+            if (route.toll === 0 && route.summary.duration < best_toll_free_duration) {
+                best_toll_free_duration = route.summary.duration;
+            }
+            route.background_polyline = new H.map.Polyline(H.geo.LineString.fromFlexiblePolyline(route.polyline), { style: { strokeColor: "#ffffff", lineWidth: 1 } });
+            routes.push(route);
+            background_polylines.addObject(route.background_polyline);
+            render_efficient_frontier();
+
+            // Expand whole-road avoids for all coarse-search routes faster than toll-free,
+            // and for refinement routes only if they improved the Pareto frontier.
+            if (route.avoid.stage === "coarse" || frontier_routes.includes(route)) {
+                enqueue_coarse_children(route);
+            }
+        }
+
+        function pop_next_request() {
+            while (coarse_queue.length > 0) {
+                const req = coarse_queue.shift();
+                if (req.parent_duration >= best_toll_free_duration || is_subsumed(req.segments)) {
+                    skipped_requests += 1;
+                    continue;
+                }
+                return req;
+            }
+            if (coarse_in_flight > 0) {
+                return null;
+            }
+            while (refinement_queue.length > 0) {
+                const req = refinement_queue.shift();
+                if (req.parent_duration >= best_toll_free_duration || !frontier_routes.includes(req.parent_route) || is_subsumed(req.segments)) {
+                    skipped_requests += 1;
+                    continue;
+                }
+                return req;
+            }
+            return null;
+        }
+
         function process_pending_requests() {
-          // Take pending requests with the most avoided segments first.
-          pending_requests.sort((a, b) => b.segments.length - a.segments.length);
-          while (initiated_requests < request_limit && pending_requests.length > 0) {
-            calculateRoute(pending_requests.shift());
-          }
-          if (initiated_requests == request_limit) {
-            document.getElementById("resume-button").removeAttribute("disabled");
-          } else {
-            document.getElementById("resume-button").setAttribute("disabled", "");
-          }
+            coarse_queue = prune_queue(coarse_queue);
+            refinement_queue = prune_queue(refinement_queue);
+            maybe_enqueue_refinements();
+
+            coarse_queue.sort((a, b) => a.parent_duration - b.parent_duration);
+            refinement_queue.sort((a, b) =>
+                (b.frontier_gap - a.frontier_gap) ||
+                (b.road_toll - a.road_toll) ||
+                (a.parent_duration - b.parent_duration)
+            );
+
+            while (in_flight_requests < MAX_CONCURRENT_REQUESTS && initiated_requests < request_limit) {
+                const elapsed = Date.now() - last_dispatch_time;
+                if (last_dispatch_time > 0 && elapsed < MIN_DISPATCH_INTERVAL_MS) {
+                    if (!dispatch_timer && (coarse_queue.length > 0 || (coarse_in_flight === 0 && refinement_queue.length > 0))) {
+                        const expected_start_time = start_time;
+                        dispatch_timer = setTimeout(() => {
+                            dispatch_timer = null;
+                            if (!start_time || start_time !== expected_start_time) return;
+                            process_pending_requests();
+                            render_progress();
+                        }, MIN_DISPATCH_INTERVAL_MS - elapsed);
+                    }
+                    break;
+                }
+                const next = pop_next_request();
+                if (!next) break;
+                dispatch_route_request(next);
+            }
+
+            const has_pending = coarse_queue.length + refinement_queue.length > 0;
+            if (initiated_requests >= request_limit && has_pending) {
+                document.getElementById("resume-button").removeAttribute("disabled");
+            } else {
+                document.getElementById("resume-button").setAttribute("disabled", "");
+            }
         }
 
         function to_gpx(route) {
@@ -812,16 +1254,19 @@
         }
 
         function render_progress() {
-            if (routes.length) {
-                document.getElementById("progress").innerHTML = `<b>${successful_requests} / ${initiated_requests + pending_requests.length} combinations tried.<br>` +
+            const pending_count = coarse_queue.length + refinement_queue.length;
+            if (routes.length || initiated_requests > 0) {
+                const pruned_note = skipped_requests > 0 ? ` (${skipped_requests} pruned)` : "";
+                document.getElementById("progress").innerHTML = `<b>${completed_requests} / ${initiated_requests + pending_count} requests${pruned_note}.<br>` +
                     `${routes.length} unique routes discovered.</b>`;
             }
-            if (successful_requests == (initiated_requests + pending_requests.length)) {
+            if (in_flight_requests === 0 && pending_count === 0 && !dispatch_timer) {
                 stop();
             }
         }
 
         function render_efficient_frontier(force = false) {
+            if (!routes.length) return;
             const fuel_cost = document.getElementById("fuel-cost").valueAsNumber;
             const time_cost = document.getElementById("hour-cost").valueAsNumber / 3600;
             for (let route of routes) {
@@ -831,7 +1276,7 @@
                 route.cost = route.money_cost + route.time_cost;
             }
             let new_frontier_routes = []
-            for (const route of [...routes].sort((a, b) => a.summary.duration - b.summary.duration)) {
+            for (const route of [...routes].sort((a, b) => (a.summary.duration - b.summary.duration) || (a.money_cost - b.money_cost))) {
                 if (!new_frontier_routes.length || route.money_cost < new_frontier_routes[new_frontier_routes.length - 1].money_cost) {
                     new_frontier_routes.push(route);
                 }
