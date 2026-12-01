@@ -457,15 +457,16 @@
 
         function infer_fixed_gantry(motorway_toll_data, toll_road) {
             console.assert(motorway_toll_data.chargeType == "Fixed", "not a fixed tolled motorway!");
-            let best_dist_sq;
-            let best_gantry;
+            let best_dist_sq = Infinity;
+            let best_gantry = null;
             for (let gantry of motorway_toll_data.gantries) {
                 for (var i = 3; i < toll_road.shape.length; i += 3) {
-                    const a = [toll_road.shape[i - 3], toll_road.shape[i - 2]];
-                    const b = [toll_road.shape[i], toll_road.shape[i + 1]];
-                    const [lat, lng] = closestPointBetween2D([gantry.latitude, gantry.longitude], a, b);
-                    const dist_sq = (lat - gantry.latitude) ** 2 + (lng - gantry.longitude) ** 2;
-                    if (!best_dist_sq || best_dist_sq > dist_sq) {
+                    const dist_sq = point_to_segment_dist_sq(
+                        gantry.latitude, gantry.longitude,
+                        toll_road.shape[i - 3], toll_road.shape[i - 2],
+                        toll_road.shape[i], toll_road.shape[i + 1]
+                    );
+                    if (dist_sq < best_dist_sq) {
                         best_gantry = gantry;
                         best_dist_sq = dist_sq;
                     }
@@ -477,14 +478,24 @@
 
         function infer_fixed_highest_toll_gantry(motorway_toll_data, toll_road, max_dist_sq) {
             console.assert(motorway_toll_data.chargeType == "Fixed", "not a fixed tolled motorway!");
-            let best_gantry;
+            let best_gantry = null;
+            let best_toll = -1;
             for (let gantry of motorway_toll_data.gantries) {
+                let min_dist_sq = Infinity;
                 for (var i = 3; i < toll_road.shape.length; i += 3) {
-                    const a = [toll_road.shape[i - 3], toll_road.shape[i - 2]];
-                    const b = [toll_road.shape[i], toll_road.shape[i + 1]];
-                    const [lat, lng] = closestPointBetween2D([gantry.latitude, gantry.longitude], a, b);
-                    const dist_sq = (lat - gantry.latitude) ** 2 + (lng - gantry.longitude) ** 2;
-                    if (dist_sq < max_dist_sq && (!best_gantry || best_gantry.chargeInCents < gantry.chargeInCents)) {
+                    const dist_sq = point_to_segment_dist_sq(
+                        gantry.latitude, gantry.longitude,
+                        toll_road.shape[i - 3], toll_road.shape[i - 2],
+                        toll_road.shape[i], toll_road.shape[i + 1]
+                    );
+                    if (dist_sq < min_dist_sq) {
+                        min_dist_sq = dist_sq;
+                    }
+                }
+                if (min_dist_sq < max_dist_sq) {
+                    const toll = get_fixed_toll_at(motorway_toll_data, gantry.gantryRef);
+                    if (toll > best_toll) {
+                        best_toll = toll;
                         best_gantry = gantry;
                     }
                 }
@@ -496,9 +507,9 @@
         function infer_distance_gantries(motorway_toll_data, toll_road) {
             console.assert(motorway_toll_data.chargeType == "Distance", "not a distance tolled motorway!");
             const entry_gantries = motorway_toll_data.gantries.filter(x => x.exitGantries);
-            let best_dist_sq;
-            let best_entry_gantry;
-            let best_exit_gantry;
+            let best_dist_sq = Infinity;
+            let best_entry_gantry = null;
+            let best_exit_gantry = null;
             for (const entry_gantry of entry_gantries) {
                 const entry_lat = toll_road.shape[0];
                 const entry_lng = toll_road.shape[1];
@@ -511,7 +522,7 @@
                         (entry_lng - entry_gantry.longitude) ** 2 +
                         (exit_lat - exit_gantry.latitude) ** 2 +
                         (exit_lng - exit_gantry.longitude) ** 2;
-                    if (!best_dist_sq || best_dist_sq > dist_sq) {
+                    if (dist_sq < best_dist_sq) {
                         best_entry_gantry = entry_gantry;
                         best_exit_gantry = exit_gantry;
                         best_dist_sq = dist_sq;
@@ -525,14 +536,14 @@
 
         function infer_timed_gantry_time(motorway_toll_data, toll_road, max_dist_sq) {
             console.assert(motorway_toll_data.chargeType == "TimeofDay", "not a time-of-day tolled motorway!");
-            let best_span;
-            let best_dist_sq;
+            let best_span = null;
+            let best_dist_sq = Infinity;
             for (let span of toll_road.spans) {
                 for (let i = 0; i < span.shape.length; i += 3) {
                     let lat = span.shape[i];
                     let lng = span.shape[i + 1];
                     let dist_sq = (lat - motorway_toll_data.gantries[0].latitude) ** 2 + (lng - motorway_toll_data.gantries[0].longitude) ** 2;
-                    if (dist_sq < max_dist_sq && (!best_dist_sq || best_dist_sq > dist_sq)) {
+                    if (dist_sq < max_dist_sq && dist_sq < best_dist_sq) {
                         best_span = span;
                         best_dist_sq = dist_sq;
                     }
@@ -550,6 +561,65 @@
                         return [time_str, "WEEKDAY"];
                 }
             }
+        }
+
+        function normalize_toll_road_name(span) {
+            const name = span.roadName;
+            const num = span.roadNumber;
+            const is_toll = span.flags.includes("tollRoad");
+
+            if (name == "M7 Cycleway" ||
+                /^westlink\b/i.test(name) ||
+                (is_toll && name == "Norwest Blvd") ||
+                (num == "M7" && (is_toll || !name))) {
+                return "Westlink M7";
+            }
+            if (/^(m2\s+)?hills\s+m(t|otor)?wy$/i.test(name) || /^hills\s+m2$/i.test(name)) {
+                return "M2 Hills Mtwy";
+            }
+            if (/^lane cove\s+(tunnel|tnl)$/i.test(name)) {
+                return "Lane Cove Tunnel";
+            }
+            if (/^westconnex$/i.test(name) ||
+                name == "Rozelle Intr" ||
+                (is_toll && /^rozelle$/i.test(name)) ||
+                /^m4 east(\s+m(t|otor)?wy)?$/i.test(name) ||
+                (is_toll && /^western\s+m(t|otor)?wy$/i.test(name)) ||
+                num == "M8" ||
+                (is_toll && num == "M4" && !name) ||
+                (is_toll && name == "Edward Ln")) {
+                return "Westconnex";
+            }
+            if (/^m5 east(\s+(f|m(t|otor)?)wy)?$/i.test(name)) {
+                return "M5 East Mtwy";
+            }
+            if (/^south western\s+m(t|otor)?wy$/i.test(name) || /^m5 south[- ]?west(\s+m(t|otor)?wy)?$/i.test(name)) {
+                return "South Western Mtwy";
+            }
+            if (/^northconnex$/i.test(name) ||
+                (is_toll && name == "Pennant Hills Rd") ||
+                (num == "M11" && (is_toll || !name))) {
+                return "Northconnex";
+            }
+            if (/^cross city\s+(tunnel|tnl)$/i.test(name)) {
+                return "Cross City Tunnel";
+            }
+            if (/^eastern distributor$/i.test(name)) {
+                return "Eastern Distributor";
+            }
+            if (/^sydney harbour\s+(tunnel|tnl)$/i.test(name)) {
+                return "Sydney Harbour Tunnel";
+            }
+            if (/^bradfield\s+hwy$/i.test(name)) {
+                return "Bradfield Hwy";
+            }
+            if (/^cahill\s+expy$/i.test(name) || (is_toll && name == "High St")) {
+                return "Cahill Expy";
+            }
+            if (is_toll && name == "Gardeners Rd") {
+                return "";
+            }
+            return name;
         }
 
         function decorate_spans(route) {
@@ -586,28 +656,7 @@
                         }
                     }
                 }
-                // fix broken names
-                if (span.roadName == "M7 Cycleway") {
-                    span.roadName = "Westlink M7";
-                } else if (span.roadName == "Rozelle Intr") {
-                    span.roadName = "Westconnex";
-                } else if (span.roadName == "Rozelle" && span.flags.includes("tollRoad")) {
-                    span.roadName = "Westconnex";
-                } else if (span.roadName == "M4 East" || span.roadName == "M4 East Mtwy" || (span.flags.includes("tollRoad") && span.roadName == "Western Mtwy")) {
-                    span.roadName = "Westconnex";
-                } else if (span.roadName == "High St" && span.flags.includes("tollRoad")) {
-                    span.roadName = "Cahill Expy";
-                } else if (span.roadNumber == "M8") {
-                    span.roadName = "Westconnex"
-                } else if (span.roadName == "Edward Ln" && span.flags.includes("tollRoad")) {
-                    span.roadName = "Westconnex"
-                } else if (span.roadName == "Norwest Blvd" && span.flags.includes("tollRoad")) {
-                    span.roadName = "Westlink M7"
-                } else if (span.roadName == "Pennant Hills Rd" && span.flags.includes("tollRoad")) {
-                    span.roadName = "Northconnex"
-                } else if (span.roadName == "Gardeners Rd" && span.flags.includes("tollRoad")) {
-                    span.roadName = ""
-                }
+                span.roadName = normalize_toll_road_name(span);
 
                 // Fix toll-less segments of toll roads
                 if (!span.flags.includes("tollRoad") && (span.roadName == "Westlink M7" || span.roadName == "Westconnex")) {
@@ -873,6 +922,7 @@
             }
             route.toll_roads = toll_roads;
             route.toll = 0;
+            route.has_unrecognized_toll_road = false;
             for (var road of toll_roads) {
                 let motorway_toll_data = null;
                 try {
@@ -903,7 +953,10 @@
                             break;
                         case "M2 Hills Mtwy":
                             motorway_toll_data = get_toll_data_for("M2");
-                            road.toll = get_fixed_toll_at(motorway_toll_data, infer_fixed_highest_toll_gantry(motorway_toll_data, road, 2e-4).gantryRef);
+                            var m2_gantry = infer_fixed_highest_toll_gantry(motorway_toll_data, road, 2e-5);
+                            if (m2_gantry) {
+                                road.toll = get_fixed_toll_at(motorway_toll_data, m2_gantry.gantryRef);
+                            }
                             break;
                         case "Northconnex":
                             motorway_toll_data = get_toll_data_for("NCX");
@@ -931,8 +984,16 @@
                             var gantries = infer_distance_gantries(motorway_toll_data, road);
                             road.toll = get_distance_toll_between(motorway_toll_data, gantries[0].gantryRef, gantries[1].gantryRef);
                             break;
+                        default:
+                            if (road.name && road.name != "Warringah Fwy") {
+                                route.has_unrecognized_toll_road = true;
+                                console.warn("Unrecognized toll road:", road.name, road);
+                            }
+                            break;
                     }
-                } catch { }
+                } catch (e) {
+                    console.warn("Failed to calculate toll for", road.name, e);
+                }
                 if (road.toll) {
                     route.toll += road.toll;
                     road.whole_avoid_segments = get_whole_road_avoid_segments(road, motorway_toll_data);
@@ -1149,7 +1210,7 @@
             }
             calculate_tolls(route);
             calculate_fuel(route);
-            if (route.toll === 0 && route.summary.duration < best_toll_free_duration) {
+            if (route.toll === 0 && !route.has_unrecognized_toll_road && route.summary.duration < best_toll_free_duration) {
                 best_toll_free_duration = route.summary.duration;
             }
             route.background_polyline = new H.map.Polyline(H.geo.LineString.fromFlexiblePolyline(route.polyline), { style: { strokeColor: "#ffffff", lineWidth: 1 } });
@@ -1453,20 +1514,6 @@
             const hex = x.toString(16);
             return hex.length === 1 ? '0' + hex : hex
         }).join('')
-
-        const _zero2D = [0, 0]
-
-        function closestPointBetween2D(p, a, b) {
-            const v = [b[0] - a[0], b[1] - a[1]];;
-            const u = [a[0] - p[0], a[1] - p[1]];
-            const vu = v[0] * u[0] + v[1] * u[1];
-            const vv = v[0] ** 2 + v[1] ** 2;
-            const t = -vu / vv
-            return t < 0 ? a : t > 1 ? b : [
-                (1 - t) * a[0] + t * b[0] - p[0],
-                (1 - t) * a[1] + t * b[1] - p[1],
-            ];
-        }
     </script>
 </body>
 
