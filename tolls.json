@@ -18,11 +18,11 @@
           "charges": [
             {
               "vehicleClass": "A",
-              "chargeInCents": 1025
+              "chargeInCents": 1074
             },
             {
               "vehicleClass": "B",
-              "chargeInCents": 3076
+              "chargeInCents": 3223
             }
           ]
         },
@@ -38,11 +38,11 @@
           "charges": [
             {
               "vehicleClass": "A",
-              "chargeInCents": 1025
+              "chargeInCents": 1074
             },
             {
               "vehicleClass": "B",
-              "chargeInCents": 3076
+              "chargeInCents": 3223
             }
           ]
         },
@@ -58,11 +58,11 @@
           "charges": [
             {
               "vehicleClass": "A",
-              "chargeInCents": 1025
+              "chargeInCents": 1074
             },
             {
               "vehicleClass": "B",
-              "chargeInCents": 3076
+              "chargeInCents": 3223
             }
           ]
         },
@@ -78,11 +78,11 @@
           "charges": [
             {
               "vehicleClass": "A",
-              "chargeInCents": 1025
+              "chargeInCents": 1074
             },
             {
               "vehicleClass": "B",
-              "chargeInCents": 3076
+              "chargeInCents": 3223
             }
           ]
         }
@@ -106,11 +106,11 @@
           "charges": [
             {
               "vehicleClass": "A",
-              "chargeInCents": 208
+              "chargeInCents": 216
             },
             {
               "vehicleClass": "B",
-              "chargeInCents": 720
+              "chargeInCents": 755
             }
           ]
         },
@@ -126,11 +126,11 @@
           "charges": [
             {
               "vehicleClass": "A",
-              "chargeInCents": 208
+              "chargeInCents": 216
             },
             {
               "vehicleClass": "B",
-              "chargeInCents": 720
+              "chargeInCents": 755
             }
           ]
         },
@@ -146,11 +146,11 @@
           "charges": [
             {
               "vehicleClass": "A",
-              "chargeInCents": 416
+              "chargeInCents": 433
             },
             {
               "vehicleClass": "B",
-              "chargeInCents": 1440
+              "chargeInCents": 1509
             }
           ]
         }
@@ -174,11 +174,11 @@
           "charges": [
             {
               "vehicleClass": "A",
-              "chargeInCents": 717
+              "chargeInCents": 746
             },
             {
               "vehicleClass": "B",
-              "chargeInCents": 1434
+              "chargeInCents": 1491
             }
           ]
         },
@@ -194,11 +194,11 @@
           "charges": [
             {
               "vehicleClass": "A",
-              "chargeInCents": 338
+              "chargeInCents": 352
             },
             {
               "vehicleClass": "B",
-              "chargeInCents": 677
+              "chargeInCents": 703
             }
           ]
         }
@@ -222,11 +222,11 @@
           "charges": [
             {
               "vehicleClass": "A",
-              "chargeInCents": 1016
+              "chargeInCents": 1059
             },
             {
               "vehicleClass": "B",
-              "chargeInCents": 2031
+              "chargeInCents": 2118
             }
           ]
         },
@@ -242,11 +242,11 @@
           "charges": [
             {
               "vehicleClass": "A",
-              "chargeInCents": 1016
+              "chargeInCents": 1059
             },
             {
               "vehicleClass": "B",
-              "chargeInCents": 2031
+              "chargeInCents": 2118
             }
           ]
         }
@@ -270,11 +270,11 @@
           "charges": [
             {
               "vehicleClass": "A",
-              "chargeInCents": 1025
+              "chargeInCents": 1075
             },
             {
               "vehicleClass": "B",
-              "chargeInCents": 3076
+              "chargeInCents": 3223
             }
           ]
         },
@@ -290,11 +290,11 @@
           "charges": [
             {
               "vehicleClass": "A",
-              "chargeInCents": 513
+              "chargeInCents": 537
             },
             {
               "vehicleClass": "B",
-              "chargeInCents": 1538
+              "chargeInCents": 1612
             }
           ]
         },
@@ -310,11 +310,11 @@
           "charges": [
             {
               "vehicleClass": "A",
-              "chargeInCents": 513
+              "chargeInCents": 537
             },
             {
               "vehicleClass": "B",
-              "chargeInCents": 1537
+              "chargeInCents": 1610
             }
           ]
         },
@@ -330,11 +330,11 @@
           "charges": [
             {
               "vehicleClass": "A",
-              "chargeInCents": 513
+              "chargeInCents": 537
             },
             {
               "vehicleClass": "B",
-              "chargeInCents": 1537
+              "chargeInCents": 1610
             }
           ]
         },
@@ -350,11 +350,11 @@
           "charges": [
             {
               "vehicleClass": "A",
-              "chargeInCents": 363
+              "chargeInCents": 381
             },
             {
               "vehicleClass": "B",
-              "chargeInCents": 1089
+              "chargeInCents": 1141
             }
           ]
         },
@@ -370,11 +370,11 @@
           "charges": [
             {
               "vehicleClass": "A",
-              "chargeInCents": 304
+              "chargeInCents": 318
             },
             {
               "vehicleClass": "B",
-              "chargeInCents": 910
+              "chargeInCents": 954
             }
           ]
         }
@@ -398,11 +398,11 @@
           "charges": [
             {
               "vehicleClass": "A",
-              "chargeInCents": 586
+              "chargeInCents": 610
             },
             {
               "vehicleClass": "B",
-              "chargeInCents": 1759
+              "chargeInCents": 1831
             }
           ]
         },
@@ -418,11 +418,11 @@
           "charges": [
             {
               "vehicleClass": "A",
-              "chargeInCents": 586
+              "chargeInCents": 610
             },
             {
               "vehicleClass": "B",
-              "chargeInCents": 1759
+              "chargeInCents": 1831
             }
           ]
         },
@@ -438,11 +438,11 @@
           "charges": [
             {
               "vehicleClass": "A",
-              "chargeInCents": 586
+              "chargeInCents": 610
             },
             {
               "vehicleClass": "B",
-              "chargeInCents": 1759
+              "chargeInCents": 1831
             }
           ]
         },
@@ -458,11 +458,11 @@
           "charges": [
             {
               "vehicleClass": "A",
-              "chargeInCents": 586
+              "chargeInCents": 610
             },
             {
               "vehicleClass": "B",
-              "chargeInCents": 1759
+              "chargeInCents": 1831
             }
           ]
         }
@@ -489,11 +489,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1017
+                  "chargeInCents": 1057
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3051
+                  "chargeInCents": 3171
                 }
               ]
             },
@@ -502,11 +502,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1017
+                  "chargeInCents": 1057
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3051
+                  "chargeInCents": 3171
                 }
               ]
             },
@@ -515,11 +515,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1017
+                  "chargeInCents": 1057
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3051
+                  "chargeInCents": 3171
                 }
               ]
             },
@@ -528,11 +528,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1017
+                  "chargeInCents": 1057
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3051
+                  "chargeInCents": 3171
                 }
               ]
             },
@@ -541,11 +541,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1017
+                  "chargeInCents": 1057
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3051
+                  "chargeInCents": 3171
                 }
               ]
             },
@@ -554,11 +554,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1007
+                  "chargeInCents": 1047
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3021
+                  "chargeInCents": 3141
                 }
               ]
             },
@@ -567,11 +567,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 939
+                  "chargeInCents": 976
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2817
+                  "chargeInCents": 2928
                 }
               ]
             },
@@ -580,11 +580,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 755
+                  "chargeInCents": 785
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2265
+                  "chargeInCents": 2355
                 }
               ]
             },
@@ -593,11 +593,24 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 547
+                  "chargeInCents": 569
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1641
+                  "chargeInCents": 1707
+                }
+              ]
+            },
+            {
+              "gantryRef": "M7-41A/B/C/D",
+              "charge": [
+                {
+                  "vehicleClass": "A",
+                  "chargeInCents": 569
+                },
+                {
+                  "vehicleClass": "B",
+                  "chargeInCents": 1707
                 }
               ]
             },
@@ -606,11 +619,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 275
+                  "chargeInCents": 286
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 825
+                  "chargeInCents": 858
                 }
               ]
             },
@@ -619,11 +632,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 160
+                  "chargeInCents": 166
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 480
+                  "chargeInCents": 498
                 }
               ]
             }
@@ -644,11 +657,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1017
+                  "chargeInCents": 1057
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3051
+                  "chargeInCents": 3171
                 }
               ]
             },
@@ -657,11 +670,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1017
+                  "chargeInCents": 1057
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3051
+                  "chargeInCents": 3171
                 }
               ]
             },
@@ -670,11 +683,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1017
+                  "chargeInCents": 1057
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3051
+                  "chargeInCents": 3171
                 }
               ]
             },
@@ -683,11 +696,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1017
+                  "chargeInCents": 1057
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3051
+                  "chargeInCents": 3171
                 }
               ]
             },
@@ -696,11 +709,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1017
+                  "chargeInCents": 1057
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3051
+                  "chargeInCents": 3171
                 }
               ]
             },
@@ -709,11 +722,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 847
+                  "chargeInCents": 881
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2541
+                  "chargeInCents": 2643
                 }
               ]
             },
@@ -722,11 +735,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 779
+                  "chargeInCents": 810
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2337
+                  "chargeInCents": 2430
                 }
               ]
             },
@@ -735,11 +748,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 595
+                  "chargeInCents": 618
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1785
+                  "chargeInCents": 1854
                 }
               ]
             },
@@ -748,11 +761,24 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 387
+                  "chargeInCents": 403
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1161
+                  "chargeInCents": 1209
+                }
+              ]
+            },
+            {
+              "gantryRef": "M7-41A/B/C/D",
+              "charge": [
+                {
+                  "vehicleClass": "A",
+                  "chargeInCents": 403
+                },
+                {
+                  "vehicleClass": "B",
+                  "chargeInCents": 1209
                 }
               ]
             },
@@ -761,11 +787,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 115
+                  "chargeInCents": 119
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 345
+                  "chargeInCents": 357
                 }
               ]
             },
@@ -774,11 +800,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 160
+                  "chargeInCents": 166
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 480
+                  "chargeInCents": 498
                 }
               ]
             }
@@ -799,11 +825,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1017
+                  "chargeInCents": 1057
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3051
+                  "chargeInCents": 3171
                 }
               ]
             },
@@ -812,11 +838,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1017
+                  "chargeInCents": 1057
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3051
+                  "chargeInCents": 3171
                 }
               ]
             },
@@ -825,11 +851,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1017
+                  "chargeInCents": 1057
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3051
+                  "chargeInCents": 3171
                 }
               ]
             },
@@ -838,11 +864,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1017
+                  "chargeInCents": 1057
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3051
+                  "chargeInCents": 3171
                 }
               ]
             },
@@ -851,11 +877,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 968
+                  "chargeInCents": 1007
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2904
+                  "chargeInCents": 3021
                 }
               ]
             },
@@ -864,11 +890,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 732
+                  "chargeInCents": 761
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2196
+                  "chargeInCents": 2283
                 }
               ]
             },
@@ -877,11 +903,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 664
+                  "chargeInCents": 690
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1992
+                  "chargeInCents": 2070
                 }
               ]
             },
@@ -890,11 +916,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 480
+                  "chargeInCents": 499
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1440
+                  "chargeInCents": 1497
                 }
               ]
             },
@@ -903,11 +929,24 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 272
+                  "chargeInCents": 283
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 816
+                  "chargeInCents": 849
+                }
+              ]
+            },
+            {
+              "gantryRef": "M7-41A/B/C/D",
+              "charge": [
+                {
+                  "vehicleClass": "A",
+                  "chargeInCents": 283
+                },
+                {
+                  "vehicleClass": "B",
+                  "chargeInCents": 849
                 }
               ]
             },
@@ -916,11 +955,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 115
+                  "chargeInCents": 119
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 345
+                  "chargeInCents": 357
                 }
               ]
             },
@@ -929,11 +968,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 275
+                  "chargeInCents": 286
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 825
+                  "chargeInCents": 858
                 }
               ]
             }
@@ -954,11 +993,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 272
+                  "chargeInCents": 283
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 816
+                  "chargeInCents": 849
                 }
               ]
             },
@@ -967,11 +1006,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 387
+                  "chargeInCents": 403
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1161
+                  "chargeInCents": 1209
                 }
               ]
             },
@@ -980,11 +1019,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 547
+                  "chargeInCents": 569
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1641
+                  "chargeInCents": 1707
                 }
               ]
             }
@@ -1005,11 +1044,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1017
+                  "chargeInCents": 1057
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3051
+                  "chargeInCents": 3171
                 }
               ]
             },
@@ -1018,11 +1057,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1017
+                  "chargeInCents": 1057
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3051
+                  "chargeInCents": 3171
                 }
               ]
             },
@@ -1031,11 +1070,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1017
+                  "chargeInCents": 1057
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3051
+                  "chargeInCents": 3171
                 }
               ]
             },
@@ -1044,11 +1083,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 787
+                  "chargeInCents": 818
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2361
+                  "chargeInCents": 2454
                 }
               ]
             },
@@ -1057,11 +1096,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 631
+                  "chargeInCents": 656
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1893
+                  "chargeInCents": 1968
                 }
               ]
             },
@@ -1070,11 +1109,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 395
+                  "chargeInCents": 411
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1185
+                  "chargeInCents": 1233
                 }
               ]
             },
@@ -1083,11 +1122,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 327
+                  "chargeInCents": 340
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 981
+                  "chargeInCents": 1020
                 }
               ]
             },
@@ -1096,11 +1135,166 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 143
+                  "chargeInCents": 148
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 429
+                  "chargeInCents": 444
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "gantryRef": "M7-41A/B/C/D",
+          "gantryName": "M7-41A/B/C/D - M12 Interchange",
+          "motorwayRef": "M7",
+          "motorwayName": "M7",
+          "motorwayProvider": "Transurban Linkt",
+          "chargeType": "Distance",
+          "latitude": -33.8769,
+          "longitude": 150.8432,
+          "exitGantries": [
+            {
+              "gantryRef": "M7-3A/B/C/D",
+              "charge": [
+                {
+                  "vehicleClass": "A",
+                  "chargeInCents": 283
+                },
+                {
+                  "vehicleClass": "B",
+                  "chargeInCents": 849
+                }
+              ]
+            },
+            {
+              "gantryRef": "M7-2A/B/C/D",
+              "charge": [
+                {
+                  "vehicleClass": "A",
+                  "chargeInCents": 403
+                },
+                {
+                  "vehicleClass": "B",
+                  "chargeInCents": 1209
+                }
+              ]
+            },
+            {
+              "gantryRef": "M7-1A/1B",
+              "charge": [
+                {
+                  "vehicleClass": "A",
+                  "chargeInCents": 569
+                },
+                {
+                  "vehicleClass": "B",
+                  "chargeInCents": 1707
+                }
+              ]
+            },
+            {
+              "gantryRef": "M7-15A/B",
+              "charge": [
+                {
+                  "vehicleClass": "A",
+                  "chargeInCents": 1057
+                },
+                {
+                  "vehicleClass": "B",
+                  "chargeInCents": 3171
+                }
+              ]
+            },
+            {
+              "gantryRef": "M7-13A/B",
+              "charge": [
+                {
+                  "vehicleClass": "A",
+                  "chargeInCents": 1057
+                },
+                {
+                  "vehicleClass": "B",
+                  "chargeInCents": 3171
+                }
+              ]
+            },
+            {
+              "gantryRef": "M7-12A/B",
+              "charge": [
+                {
+                  "vehicleClass": "A",
+                  "chargeInCents": 1057
+                },
+                {
+                  "vehicleClass": "B",
+                  "chargeInCents": 3171
+                }
+              ]
+            },
+            {
+              "gantryRef": "M7-10A/B/C/D",
+              "charge": [
+                {
+                  "vehicleClass": "A",
+                  "chargeInCents": 886
+                },
+                {
+                  "vehicleClass": "B",
+                  "chargeInCents": 2658
+                }
+              ]
+            },
+            {
+              "gantryRef": "M7-9A/D",
+              "charge": [
+                {
+                  "vehicleClass": "A",
+                  "chargeInCents": 723
+                },
+                {
+                  "vehicleClass": "B",
+                  "chargeInCents": 2169
+                }
+              ]
+            },
+            {
+              "gantryRef": "M7-7A/B/C/D",
+              "charge": [
+                {
+                  "vehicleClass": "A",
+                  "chargeInCents": 478
+                },
+                {
+                  "vehicleClass": "B",
+                  "chargeInCents": 1434
+                }
+              ]
+            },
+            {
+              "gantryRef": "M7-6A/B/C/D",
+              "charge": [
+                {
+                  "vehicleClass": "A",
+                  "chargeInCents": 407
+                },
+                {
+                  "vehicleClass": "B",
+                  "chargeInCents": 1221
+                }
+              ]
+            },
+            {
+              "gantryRef": "M7-5A/B/C/D",
+              "charge": [
+                {
+                  "vehicleClass": "A",
+                  "chargeInCents": 216
+                },
+                {
+                  "vehicleClass": "B",
+                  "chargeInCents": 648
                 }
               ]
             }
@@ -1121,11 +1315,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1017
+                  "chargeInCents": 1057
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3051
+                  "chargeInCents": 3171
                 }
               ]
             },
@@ -1134,11 +1328,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1017
+                  "chargeInCents": 1057
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3051
+                  "chargeInCents": 3171
                 }
               ]
             },
@@ -1147,11 +1341,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 982
+                  "chargeInCents": 1020
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2943
+                  "chargeInCents": 3060
                 }
               ]
             },
@@ -1160,11 +1354,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 645
+                  "chargeInCents": 670
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1932
+                  "chargeInCents": 2010
                 }
               ]
             },
@@ -1173,11 +1367,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 488
+                  "chargeInCents": 508
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1464
+                  "chargeInCents": 1524
                 }
               ]
             },
@@ -1186,11 +1380,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 253
+                  "chargeInCents": 263
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 759
+                  "chargeInCents": 789
                 }
               ]
             },
@@ -1199,11 +1393,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 184
+                  "chargeInCents": 191
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 552
+                  "chargeInCents": 573
                 }
               ]
             },
@@ -1212,11 +1406,24 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 207
+                  "chargeInCents": 216
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 621
+                  "chargeInCents": 648
+                }
+              ]
+            },
+            {
+              "gantryRef": "M7-41A/B/C/D",
+              "charge": [
+                {
+                  "vehicleClass": "A",
+                  "chargeInCents": 216
+                },
+                {
+                  "vehicleClass": "B",
+                  "chargeInCents": 648
                 }
               ]
             },
@@ -1225,11 +1432,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 480
+                  "chargeInCents": 499
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1440
+                  "chargeInCents": 1497
                 }
               ]
             },
@@ -1238,11 +1445,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 595
+                  "chargeInCents": 618
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1785
+                  "chargeInCents": 1854
                 }
               ]
             },
@@ -1251,11 +1458,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 755
+                  "chargeInCents": 785
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2265
+                  "chargeInCents": 2355
                 }
               ]
             }
@@ -1276,11 +1483,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1017
+                  "chargeInCents": 1057
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3051
+                  "chargeInCents": 3171
                 }
               ]
             },
@@ -1289,11 +1496,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 906
+                  "chargeInCents": 942
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2718
+                  "chargeInCents": 2826
                 }
               ]
             },
@@ -1302,11 +1509,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 798
+                  "chargeInCents": 829
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2391
+                  "chargeInCents": 2487
                 }
               ]
             },
@@ -1315,11 +1522,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 461
+                  "chargeInCents": 479
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1380
+                  "chargeInCents": 1437
                 }
               ]
             },
@@ -1328,11 +1535,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 304
+                  "chargeInCents": 317
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 912
+                  "chargeInCents": 951
                 }
               ]
             },
@@ -1341,11 +1548,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 69
+                  "chargeInCents": 71
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 207
+                  "chargeInCents": 213
                 }
               ]
             },
@@ -1354,11 +1561,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 184
+                  "chargeInCents": 191
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 552
+                  "chargeInCents": 573
                 }
               ]
             },
@@ -1367,11 +1574,24 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 391
+                  "chargeInCents": 407
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1173
+                  "chargeInCents": 1221
+                }
+              ]
+            },
+            {
+              "gantryRef": "M7-41A/B/C/D",
+              "charge": [
+                {
+                  "vehicleClass": "A",
+                  "chargeInCents": 407
+                },
+                {
+                  "vehicleClass": "B",
+                  "chargeInCents": 1221
                 }
               ]
             },
@@ -1380,11 +1600,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 664
+                  "chargeInCents": 690
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1992
+                  "chargeInCents": 2070
                 }
               ]
             },
@@ -1393,11 +1613,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 779
+                  "chargeInCents": 810
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2337
+                  "chargeInCents": 2430
                 }
               ]
             },
@@ -1406,11 +1626,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 939
+                  "chargeInCents": 976
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2817
+                  "chargeInCents": 2928
                 }
               ]
             }
@@ -1431,11 +1651,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1000
+                  "chargeInCents": 1039
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3000
+                  "chargeInCents": 3117
                 }
               ]
             },
@@ -1444,11 +1664,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 838
+                  "chargeInCents": 871
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2514
+                  "chargeInCents": 2613
                 }
               ]
             },
@@ -1457,11 +1677,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 729
+                  "chargeInCents": 758
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2187
+                  "chargeInCents": 2274
                 }
               ]
             },
@@ -1470,11 +1690,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 392
+                  "chargeInCents": 407
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1176
+                  "chargeInCents": 1221
                 }
               ]
             },
@@ -1483,11 +1703,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 236
+                  "chargeInCents": 245
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 708
+                  "chargeInCents": 735
                 }
               ]
             },
@@ -1496,11 +1716,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 69
+                  "chargeInCents": 71
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 207
+                  "chargeInCents": 213
                 }
               ]
             },
@@ -1509,11 +1729,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 253
+                  "chargeInCents": 263
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 759
+                  "chargeInCents": 789
                 }
               ]
             },
@@ -1522,11 +1742,24 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 460
+                  "chargeInCents": 478
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1380
+                  "chargeInCents": 1434
+                }
+              ]
+            },
+            {
+              "gantryRef": "M7-41A/B/C/D",
+              "charge": [
+                {
+                  "vehicleClass": "A",
+                  "chargeInCents": 478
+                },
+                {
+                  "vehicleClass": "B",
+                  "chargeInCents": 1434
                 }
               ]
             },
@@ -1535,11 +1768,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 732
+                  "chargeInCents": 761
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2196
+                  "chargeInCents": 2283
                 }
               ]
             },
@@ -1548,11 +1781,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 847
+                  "chargeInCents": 881
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2541
+                  "chargeInCents": 2643
                 }
               ]
             },
@@ -1561,11 +1794,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1007
+                  "chargeInCents": 1047
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3021
+                  "chargeInCents": 3141
                 }
               ]
             }
@@ -1586,11 +1819,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 950
+                  "chargeInCents": 987
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2847
+                  "chargeInCents": 2961
                 }
               ]
             },
@@ -1599,11 +1832,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 787
+                  "chargeInCents": 818
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2361
+                  "chargeInCents": 2454
                 }
               ]
             },
@@ -1612,11 +1845,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 679
+                  "chargeInCents": 705
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2034
+                  "chargeInCents": 2115
                 }
               ]
             },
@@ -1625,11 +1858,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 342
+                  "chargeInCents": 355
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1026
+                  "chargeInCents": 1065
                 }
               ]
             },
@@ -1638,11 +1871,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 186
+                  "chargeInCents": 193
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 555
+                  "chargeInCents": 579
                 }
               ]
             }
@@ -1663,11 +1896,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 186
+                  "chargeInCents": 193
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 555
+                  "chargeInCents": 579
                 }
               ]
             },
@@ -1676,11 +1909,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 236
+                  "chargeInCents": 245
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 708
+                  "chargeInCents": 735
                 }
               ]
             },
@@ -1689,11 +1922,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 304
+                  "chargeInCents": 317
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 912
+                  "chargeInCents": 951
                 }
               ]
             },
@@ -1702,11 +1935,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 488
+                  "chargeInCents": 508
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1464
+                  "chargeInCents": 1524
                 }
               ]
             },
@@ -1715,11 +1948,24 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 696
+                  "chargeInCents": 723
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2088
+                  "chargeInCents": 2169
+                }
+              ]
+            },
+            {
+              "gantryRef": "M7-41A/B/C/D",
+              "charge": [
+                {
+                  "vehicleClass": "A",
+                  "chargeInCents": 723
+                },
+                {
+                  "vehicleClass": "B",
+                  "chargeInCents": 2169
                 }
               ]
             },
@@ -1728,11 +1974,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 968
+                  "chargeInCents": 1007
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2904
+                  "chargeInCents": 3021
                 }
               ]
             },
@@ -1741,11 +1987,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1017
+                  "chargeInCents": 1057
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3051
+                  "chargeInCents": 3171
                 }
               ]
             },
@@ -1754,11 +2000,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1017
+                  "chargeInCents": 1057
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3051
+                  "chargeInCents": 3171
                 }
               ]
             }
@@ -1779,11 +2025,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 716
+                  "chargeInCents": 744
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2148
+                  "chargeInCents": 2232
                 }
               ]
             },
@@ -1792,11 +2038,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 554
+                  "chargeInCents": 575
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1659
+                  "chargeInCents": 1725
                 }
               ]
             },
@@ -1805,11 +2051,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 445
+                  "chargeInCents": 462
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1335
+                  "chargeInCents": 1386
                 }
               ]
             },
@@ -1818,11 +2064,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 108
+                  "chargeInCents": 112
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 324
+                  "chargeInCents": 336
                 }
               ]
             }
@@ -1843,11 +2089,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 608
+                  "chargeInCents": 632
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1824
+                  "chargeInCents": 1896
                 }
               ]
             },
@@ -1856,11 +2102,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 446
+                  "chargeInCents": 463
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1338
+                  "chargeInCents": 1389
                 }
               ]
             },
@@ -1869,11 +2115,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 337
+                  "chargeInCents": 350
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1011
+                  "chargeInCents": 1050
                 }
               ]
             },
@@ -1882,11 +2128,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 108
+                  "chargeInCents": 112
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 324
+                  "chargeInCents": 336
                 }
               ]
             },
@@ -1895,11 +2141,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 342
+                  "chargeInCents": 355
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1026
+                  "chargeInCents": 1065
                 }
               ]
             },
@@ -1908,11 +2154,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 392
+                  "chargeInCents": 407
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1176
+                  "chargeInCents": 1221
                 }
               ]
             },
@@ -1921,11 +2167,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 461
+                  "chargeInCents": 479
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1380
+                  "chargeInCents": 1437
                 }
               ]
             },
@@ -1934,11 +2180,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 645
+                  "chargeInCents": 670
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1932
+                  "chargeInCents": 2010
                 }
               ]
             },
@@ -1947,11 +2193,24 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 852
+                  "chargeInCents": 886
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2556
+                  "chargeInCents": 2658
+                }
+              ]
+            },
+            {
+              "gantryRef": "M7-41A/B/C/D",
+              "charge": [
+                {
+                  "vehicleClass": "A",
+                  "chargeInCents": 886
+                },
+                {
+                  "vehicleClass": "B",
+                  "chargeInCents": 2658
                 }
               ]
             },
@@ -1960,11 +2219,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1017
+                  "chargeInCents": 1057
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3051
+                  "chargeInCents": 3171
                 }
               ]
             },
@@ -1973,11 +2232,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1017
+                  "chargeInCents": 1057
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3051
+                  "chargeInCents": 3171
                 }
               ]
             },
@@ -1986,11 +2245,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1017
+                  "chargeInCents": 1057
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3051
+                  "chargeInCents": 3171
                 }
               ]
             }
@@ -2011,11 +2270,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 478
+                  "chargeInCents": 497
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1434
+                  "chargeInCents": 1491
                 }
               ]
             },
@@ -2024,11 +2283,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 316
+                  "chargeInCents": 329
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 948
+                  "chargeInCents": 987
                 }
               ]
             },
@@ -2037,11 +2296,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 207
+                  "chargeInCents": 216
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 621
+                  "chargeInCents": 648
                 }
               ]
             }
@@ -2062,11 +2321,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 271
+                  "chargeInCents": 282
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 813
+                  "chargeInCents": 846
                 }
               ]
             },
@@ -2075,11 +2334,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 109
+                  "chargeInCents": 113
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 327
+                  "chargeInCents": 339
                 }
               ]
             },
@@ -2088,11 +2347,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 207
+                  "chargeInCents": 216
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 621
+                  "chargeInCents": 648
                 }
               ]
             },
@@ -2101,11 +2360,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 337
+                  "chargeInCents": 350
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1011
+                  "chargeInCents": 1050
                 }
               ]
             },
@@ -2114,11 +2373,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 445
+                  "chargeInCents": 462
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1335
+                  "chargeInCents": 1386
                 }
               ]
             },
@@ -2127,11 +2386,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 679
+                  "chargeInCents": 705
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2034
+                  "chargeInCents": 2115
                 }
               ]
             },
@@ -2140,11 +2399,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 729
+                  "chargeInCents": 758
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2187
+                  "chargeInCents": 2274
                 }
               ]
             },
@@ -2153,11 +2412,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 798
+                  "chargeInCents": 829
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2391
+                  "chargeInCents": 2487
                 }
               ]
             },
@@ -2166,11 +2425,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 982
+                  "chargeInCents": 1020
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2943
+                  "chargeInCents": 3060
                 }
               ]
             },
@@ -2179,11 +2438,24 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1017
+                  "chargeInCents": 1057
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3051
+                  "chargeInCents": 3171
+                }
+              ]
+            },
+            {
+              "gantryRef": "M7-41A/B/C/D",
+              "charge": [
+                {
+                  "vehicleClass": "A",
+                  "chargeInCents": 1057
+                },
+                {
+                  "vehicleClass": "B",
+                  "chargeInCents": 3171
                 }
               ]
             },
@@ -2192,11 +2464,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1017
+                  "chargeInCents": 1057
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3051
+                  "chargeInCents": 3171
                 }
               ]
             },
@@ -2205,11 +2477,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1017
+                  "chargeInCents": 1057
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3051
+                  "chargeInCents": 3171
                 }
               ]
             },
@@ -2218,11 +2490,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1017
+                  "chargeInCents": 1057
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3051
+                  "chargeInCents": 3171
                 }
               ]
             }
@@ -2243,11 +2515,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 109
+                  "chargeInCents": 113
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 327
+                  "chargeInCents": 339
                 }
               ]
             },
@@ -2256,11 +2528,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 316
+                  "chargeInCents": 329
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 948
+                  "chargeInCents": 987
                 }
               ]
             },
@@ -2269,11 +2541,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 446
+                  "chargeInCents": 463
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1338
+                  "chargeInCents": 1389
                 }
               ]
             },
@@ -2282,11 +2554,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 554
+                  "chargeInCents": 575
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1659
+                  "chargeInCents": 1725
                 }
               ]
             },
@@ -2295,11 +2567,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 787
+                  "chargeInCents": 818
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2361
+                  "chargeInCents": 2454
                 }
               ]
             },
@@ -2308,11 +2580,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 838
+                  "chargeInCents": 871
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2514
+                  "chargeInCents": 2613
                 }
               ]
             },
@@ -2321,11 +2593,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 906
+                  "chargeInCents": 942
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2718
+                  "chargeInCents": 2826
                 }
               ]
             },
@@ -2334,11 +2606,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1017
+                  "chargeInCents": 1057
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3051
+                  "chargeInCents": 3171
                 }
               ]
             },
@@ -2347,11 +2619,24 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1017
+                  "chargeInCents": 1057
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3051
+                  "chargeInCents": 3171
+                }
+              ]
+            },
+            {
+              "gantryRef": "M7-41A/B/C/D",
+              "charge": [
+                {
+                  "vehicleClass": "A",
+                  "chargeInCents": 1057
+                },
+                {
+                  "vehicleClass": "B",
+                  "chargeInCents": 3171
                 }
               ]
             },
@@ -2360,11 +2645,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1017
+                  "chargeInCents": 1057
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3051
+                  "chargeInCents": 3171
                 }
               ]
             },
@@ -2373,11 +2658,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1017
+                  "chargeInCents": 1057
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3051
+                  "chargeInCents": 3171
                 }
               ]
             },
@@ -2386,11 +2671,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1017
+                  "chargeInCents": 1057
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3051
+                  "chargeInCents": 3171
                 }
               ]
             }
@@ -2411,11 +2696,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 87
+                  "chargeInCents": 90
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 261
+                  "chargeInCents": 270
                 }
               ]
             }
@@ -2436,11 +2721,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 87
+                  "chargeInCents": 90
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 261
+                  "chargeInCents": 270
                 }
               ]
             },
@@ -2449,11 +2734,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 271
+                  "chargeInCents": 282
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 813
+                  "chargeInCents": 846
                 }
               ]
             },
@@ -2462,11 +2747,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 478
+                  "chargeInCents": 497
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1434
+                  "chargeInCents": 1491
                 }
               ]
             },
@@ -2475,11 +2760,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 608
+                  "chargeInCents": 632
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1824
+                  "chargeInCents": 1896
                 }
               ]
             },
@@ -2488,11 +2773,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 716
+                  "chargeInCents": 744
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2148
+                  "chargeInCents": 2232
                 }
               ]
             },
@@ -2501,11 +2786,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 950
+                  "chargeInCents": 987
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2847
+                  "chargeInCents": 2961
                 }
               ]
             },
@@ -2514,11 +2799,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1000
+                  "chargeInCents": 1039
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3000
+                  "chargeInCents": 3117
                 }
               ]
             },
@@ -2527,11 +2812,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1017
+                  "chargeInCents": 1057
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3051
+                  "chargeInCents": 3171
                 }
               ]
             },
@@ -2540,11 +2825,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1017
+                  "chargeInCents": 1057
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3051
+                  "chargeInCents": 3171
                 }
               ]
             },
@@ -2553,11 +2838,24 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1017
+                  "chargeInCents": 1057
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3051
+                  "chargeInCents": 3171
+                }
+              ]
+            },
+            {
+              "gantryRef": "M7-41A/B/C/D",
+              "charge": [
+                {
+                  "vehicleClass": "A",
+                  "chargeInCents": 1057
+                },
+                {
+                  "vehicleClass": "B",
+                  "chargeInCents": 3171
                 }
               ]
             },
@@ -2566,11 +2864,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1017
+                  "chargeInCents": 1057
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3051
+                  "chargeInCents": 3171
                 }
               ]
             },
@@ -2579,11 +2877,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1017
+                  "chargeInCents": 1057
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3051
+                  "chargeInCents": 3171
                 }
               ]
             },
@@ -2592,11 +2890,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1017
+                  "chargeInCents": 1057
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3051
+                  "chargeInCents": 3171
                 }
               ]
             }
@@ -2624,49 +2922,49 @@
               "startTime": "0000",
               "endTime": "0630",
               "dayOfWeek": "WEEKDAY",
-              "chargeInCents": 276
+              "chargeInCents": 285
             },
             {
               "startTime": "0630",
               "endTime": "0930",
               "dayOfWeek": "WEEKDAY",
-              "chargeInCents": 441
+              "chargeInCents": 455
             },
             {
               "startTime": "0930",
               "endTime": "1600",
               "dayOfWeek": "WEEKDAY",
-              "chargeInCents": 330
+              "chargeInCents": 341
             },
             {
               "startTime": "1600",
               "endTime": "1900",
               "dayOfWeek": "WEEKDAY",
-              "chargeInCents": 441
+              "chargeInCents": 455
             },
             {
               "startTime": "1900",
               "endTime": "2400",
               "dayOfWeek": "WEEKDAY",
-              "chargeInCents": 276
+              "chargeInCents": 285
             },
             {
               "startTime": "0000",
               "endTime": "0800",
               "dayOfWeek": "WEEKEND",
-              "chargeInCents": 276
+              "chargeInCents": 285
             },
             {
               "startTime": "0800",
               "endTime": "2000",
               "dayOfWeek": "WEEKEND",
-              "chargeInCents": 330
+              "chargeInCents": 341
             },
             {
               "startTime": "2000",
               "endTime": "2400",
               "dayOfWeek": "WEEKEND",
-              "chargeInCents": 276
+              "chargeInCents": 285
             }
           ]
         }
@@ -2692,49 +2990,49 @@
               "startTime": "0000",
               "endTime": "0630",
               "dayOfWeek": "WEEKDAY",
-              "chargeInCents": 276
+              "chargeInCents": 285
             },
             {
               "startTime": "0630",
               "endTime": "0930",
               "dayOfWeek": "WEEKDAY",
-              "chargeInCents": 441
+              "chargeInCents": 455
             },
             {
               "startTime": "0930",
               "endTime": "1600",
               "dayOfWeek": "WEEKDAY",
-              "chargeInCents": 330
+              "chargeInCents": 341
             },
             {
               "startTime": "1600",
               "endTime": "1900",
               "dayOfWeek": "WEEKDAY",
-              "chargeInCents": 441
+              "chargeInCents": 455
             },
             {
               "startTime": "1900",
               "endTime": "2400",
               "dayOfWeek": "WEEKDAY",
-              "chargeInCents": 276
+              "chargeInCents": 285
             },
             {
               "startTime": "0000",
               "endTime": "0800",
               "dayOfWeek": "WEEKEND",
-              "chargeInCents": 276
+              "chargeInCents": 285
             },
             {
               "startTime": "0800",
               "endTime": "2000",
               "dayOfWeek": "WEEKEND",
-              "chargeInCents": 330
+              "chargeInCents": 341
             },
             {
               "startTime": "2000",
               "endTime": "2400",
               "dayOfWeek": "WEEKEND",
-              "chargeInCents": 276
+              "chargeInCents": 285
             }
           ]
         }
@@ -2771,11 +3069,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1225
+                  "chargeInCents": 1274
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3675
+                  "chargeInCents": 3822
                 }
               ]
             },
@@ -2784,11 +3082,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1225
+                  "chargeInCents": 1274
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3675
+                  "chargeInCents": 3822
                 }
               ]
             },
@@ -2797,11 +3095,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1225
+                  "chargeInCents": 1274
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3675
+                  "chargeInCents": 3822
                 }
               ]
             },
@@ -2810,11 +3108,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1225
+                  "chargeInCents": 1274
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3675
+                  "chargeInCents": 3822
                 }
               ]
             },
@@ -2823,11 +3121,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1038
+                  "chargeInCents": 1079
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3115
+                  "chargeInCents": 3239
                 }
               ]
             },
@@ -2836,11 +3134,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1038
+                  "chargeInCents": 1079
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3115
+                  "chargeInCents": 3239
                 }
               ]
             },
@@ -2849,11 +3147,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 801
+                  "chargeInCents": 833
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2403
+                  "chargeInCents": 2499
                 }
               ]
             },
@@ -2862,11 +3160,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 649
+                  "chargeInCents": 675
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1947
+                  "chargeInCents": 2025
                 }
               ]
             },
@@ -2875,11 +3173,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 537
+                  "chargeInCents": 558
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1611
+                  "chargeInCents": 1675
                 }
               ]
             },
@@ -2888,11 +3186,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 458
+                  "chargeInCents": 477
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1376
+                  "chargeInCents": 1431
                 }
               ]
             },
@@ -2901,11 +3199,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 293
+                  "chargeInCents": 305
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 880
+                  "chargeInCents": 915
                 }
               ]
             }
@@ -2926,11 +3224,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 293
+                  "chargeInCents": 305
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 880
+                  "chargeInCents": 915
                 }
               ]
             }
@@ -2961,11 +3259,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1225
+                  "chargeInCents": 1274
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3675
+                  "chargeInCents": 3822
                 }
               ]
             },
@@ -2974,11 +3272,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1225
+                  "chargeInCents": 1274
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3675
+                  "chargeInCents": 3822
                 }
               ]
             },
@@ -2987,11 +3285,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1225
+                  "chargeInCents": 1274
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3675
+                  "chargeInCents": 3822
                 }
               ]
             },
@@ -3000,11 +3298,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1202
+                  "chargeInCents": 1250
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3607
+                  "chargeInCents": 3751
                 }
               ]
             },
@@ -3013,11 +3311,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 918
+                  "chargeInCents": 955
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2755
+                  "chargeInCents": 2865
                 }
               ]
             },
@@ -3026,11 +3324,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 918
+                  "chargeInCents": 955
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2755
+                  "chargeInCents": 2865
                 }
               ]
             },
@@ -3039,11 +3337,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 681
+                  "chargeInCents": 708
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2043
+                  "chargeInCents": 2125
                 }
               ]
             },
@@ -3052,11 +3350,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 529
+                  "chargeInCents": 550
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1587
+                  "chargeInCents": 1651
                 }
               ]
             },
@@ -3065,11 +3363,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 417
+                  "chargeInCents": 433
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1251
+                  "chargeInCents": 1301
                 }
               ]
             },
@@ -3078,11 +3376,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 338
+                  "chargeInCents": 352
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1016
+                  "chargeInCents": 1057
                 }
               ]
             }
@@ -3123,11 +3421,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 338
+                  "chargeInCents": 352
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1016
+                  "chargeInCents": 1057
                 }
               ]
             },
@@ -3136,11 +3434,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 458
+                  "chargeInCents": 477
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1376
+                  "chargeInCents": 1431
                 }
               ]
             }
@@ -3161,11 +3459,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1225
+                  "chargeInCents": 1274
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3675
+                  "chargeInCents": 3822
                 }
               ]
             },
@@ -3174,11 +3472,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1225
+                  "chargeInCents": 1274
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3675
+                  "chargeInCents": 3822
                 }
               ]
             },
@@ -3187,11 +3485,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1203
+                  "chargeInCents": 1251
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3609
+                  "chargeInCents": 3753
                 }
               ]
             },
@@ -3200,11 +3498,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1037
+                  "chargeInCents": 1078
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3111
+                  "chargeInCents": 3235
                 }
               ]
             },
@@ -3213,11 +3511,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 753
+                  "chargeInCents": 783
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2259
+                  "chargeInCents": 2349
                 }
               ]
             },
@@ -3226,11 +3524,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 753
+                  "chargeInCents": 783
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2259
+                  "chargeInCents": 2349
                 }
               ]
             },
@@ -3239,11 +3537,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 515
+                  "chargeInCents": 536
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1547
+                  "chargeInCents": 1609
                 }
               ]
             },
@@ -3252,11 +3550,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 363
+                  "chargeInCents": 378
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1091
+                  "chargeInCents": 1135
                 }
               ]
             },
@@ -3265,11 +3563,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 251
+                  "chargeInCents": 261
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 755
+                  "chargeInCents": 785
                 }
               ]
             }
@@ -3310,11 +3608,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1225
+                  "chargeInCents": 1274
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3675
+                  "chargeInCents": 3822
                 }
               ]
             },
@@ -3323,11 +3621,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1225
+                  "chargeInCents": 1274
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3675
+                  "chargeInCents": 3822
                 }
               ]
             },
@@ -3336,11 +3634,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1124
+                  "chargeInCents": 1169
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3374
+                  "chargeInCents": 3509
                 }
               ]
             },
@@ -3349,11 +3647,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 958
+                  "chargeInCents": 997
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2876
+                  "chargeInCents": 2991
                 }
               ]
             },
@@ -3362,11 +3660,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 674
+                  "chargeInCents": 701
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2024
+                  "chargeInCents": 2105
                 }
               ]
             },
@@ -3375,11 +3673,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 674
+                  "chargeInCents": 701
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2024
+                  "chargeInCents": 2105
                 }
               ]
             },
@@ -3388,11 +3686,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 437
+                  "chargeInCents": 455
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1312
+                  "chargeInCents": 1365
                 }
               ]
             },
@@ -3401,11 +3699,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 285
+                  "chargeInCents": 297
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 857
+                  "chargeInCents": 891
                 }
               ]
             }
@@ -3426,11 +3724,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 251
+                  "chargeInCents": 261
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 755
+                  "chargeInCents": 785
                 }
               ]
             },
@@ -3439,11 +3737,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 417
+                  "chargeInCents": 433
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1251
+                  "chargeInCents": 1301
                 }
               ]
             },
@@ -3452,11 +3750,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 537
+                  "chargeInCents": 558
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1611
+                  "chargeInCents": 1675
                 }
               ]
             }
@@ -3487,11 +3785,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 363
+                  "chargeInCents": 378
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1091
+                  "chargeInCents": 1135
                 }
               ]
             },
@@ -3500,11 +3798,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 529
+                  "chargeInCents": 550
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1587
+                  "chargeInCents": 1651
                 }
               ]
             },
@@ -3513,11 +3811,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 649
+                  "chargeInCents": 675
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1947
+                  "chargeInCents": 2025
                 }
               ]
             }
@@ -3538,11 +3836,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 363
+                  "chargeInCents": 378
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1091
+                  "chargeInCents": 1135
                 }
               ]
             },
@@ -3551,11 +3849,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 529
+                  "chargeInCents": 550
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1587
+                  "chargeInCents": 1651
                 }
               ]
             },
@@ -3564,11 +3862,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 649
+                  "chargeInCents": 675
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1947
+                  "chargeInCents": 2025
                 }
               ]
             }
@@ -3589,11 +3887,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1225
+                  "chargeInCents": 1274
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3675
+                  "chargeInCents": 3822
                 }
               ]
             },
@@ -3602,11 +3900,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1225
+                  "chargeInCents": 1274
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3675
+                  "chargeInCents": 3822
                 }
               ]
             },
@@ -3615,11 +3913,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1012
+                  "chargeInCents": 1053
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3038
+                  "chargeInCents": 3159
                 }
               ]
             },
@@ -3628,11 +3926,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 846
+                  "chargeInCents": 880
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2539
+                  "chargeInCents": 2641
                 }
               ]
             },
@@ -3641,11 +3939,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 562
+                  "chargeInCents": 585
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1687
+                  "chargeInCents": 1755
                 }
               ]
             },
@@ -3654,11 +3952,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 562
+                  "chargeInCents": 585
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1687
+                  "chargeInCents": 1755
                 }
               ]
             },
@@ -3667,11 +3965,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 325
+                  "chargeInCents": 338
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 976
+                  "chargeInCents": 1015
                 }
               ]
             }
@@ -3702,11 +4000,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 325
+                  "chargeInCents": 338
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 976
+                  "chargeInCents": 1015
                 }
               ]
             },
@@ -3715,11 +4013,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 515
+                  "chargeInCents": 536
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1547
+                  "chargeInCents": 1609
                 }
               ]
             },
@@ -3728,11 +4026,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 681
+                  "chargeInCents": 708
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2043
+                  "chargeInCents": 2125
                 }
               ]
             },
@@ -3741,11 +4039,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 801
+                  "chargeInCents": 833
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2403
+                  "chargeInCents": 2499
                 }
               ]
             }
@@ -3786,11 +4084,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1225
+                  "chargeInCents": 1274
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3675
+                  "chargeInCents": 3822
                 }
               ]
             },
@@ -3799,11 +4097,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1225
+                  "chargeInCents": 1274
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3675
+                  "chargeInCents": 3822
                 }
               ]
             },
@@ -3812,11 +4110,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 860
+                  "chargeInCents": 895
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2582
+                  "chargeInCents": 2685
                 }
               ]
             },
@@ -3825,11 +4123,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 694
+                  "chargeInCents": 722
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2084
+                  "chargeInCents": 2167
                 }
               ]
             },
@@ -3838,11 +4136,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 410
+                  "chargeInCents": 427
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1232
+                  "chargeInCents": 1281
                 }
               ]
             },
@@ -3851,11 +4149,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 410
+                  "chargeInCents": 427
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1232
+                  "chargeInCents": 1281
                 }
               ]
             }
@@ -3876,11 +4174,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 410
+                  "chargeInCents": 427
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1232
+                  "chargeInCents": 1281
                 }
               ]
             },
@@ -3889,11 +4187,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 562
+                  "chargeInCents": 585
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1687
+                  "chargeInCents": 1755
                 }
               ]
             },
@@ -3902,11 +4200,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 753
+                  "chargeInCents": 783
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2259
+                  "chargeInCents": 2349
                 }
               ]
             },
@@ -3915,11 +4213,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 918
+                  "chargeInCents": 955
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2755
+                  "chargeInCents": 2865
                 }
               ]
             },
@@ -3928,11 +4226,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1038
+                  "chargeInCents": 1079
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3115
+                  "chargeInCents": 3239
                 }
               ]
             }
@@ -3963,11 +4261,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 410
+                  "chargeInCents": 427
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1232
+                  "chargeInCents": 1281
                 }
               ]
             },
@@ -3976,11 +4274,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 562
+                  "chargeInCents": 585
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1687
+                  "chargeInCents": 1755
                 }
               ]
             },
@@ -3989,11 +4287,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 753
+                  "chargeInCents": 783
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2259
+                  "chargeInCents": 2349
                 }
               ]
             },
@@ -4002,11 +4300,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 918
+                  "chargeInCents": 955
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2755
+                  "chargeInCents": 2865
                 }
               ]
             },
@@ -4015,11 +4313,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1038
+                  "chargeInCents": 1079
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3115
+                  "chargeInCents": 3239
                 }
               ]
             }
@@ -4050,11 +4348,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1225
+                  "chargeInCents": 1274
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3675
+                  "chargeInCents": 3822
                 }
               ]
             },
@@ -4063,11 +4361,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1225
+                  "chargeInCents": 1274
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3675
+                  "chargeInCents": 3822
                 }
               ]
             },
@@ -4076,11 +4374,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 623
+                  "chargeInCents": 648
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1870
+                  "chargeInCents": 1945
                 }
               ]
             },
@@ -4089,11 +4387,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 457
+                  "chargeInCents": 475
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1372
+                  "chargeInCents": 1427
                 }
               ]
             }
@@ -4134,11 +4432,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 457
+                  "chargeInCents": 475
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1372
+                  "chargeInCents": 1427
                 }
               ]
             },
@@ -4147,11 +4445,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 694
+                  "chargeInCents": 722
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2084
+                  "chargeInCents": 2167
                 }
               ]
             },
@@ -4160,11 +4458,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 846
+                  "chargeInCents": 880
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2539
+                  "chargeInCents": 2641
                 }
               ]
             },
@@ -4173,11 +4471,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1037
+                  "chargeInCents": 1078
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3111
+                  "chargeInCents": 3235
                 }
               ]
             },
@@ -4186,11 +4484,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1202
+                  "chargeInCents": 1250
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3607
+                  "chargeInCents": 3751
                 }
               ]
             },
@@ -4199,11 +4497,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1225
+                  "chargeInCents": 1274
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3675
+                  "chargeInCents": 3822
                 }
               ]
             }
@@ -4234,11 +4532,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1206
+                  "chargeInCents": 1254
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3618
+                  "chargeInCents": 3763
                 }
               ]
             },
@@ -4247,11 +4545,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1206
+                  "chargeInCents": 1254
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3618
+                  "chargeInCents": 3763
                 }
               ]
             },
@@ -4260,11 +4558,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 499
+                  "chargeInCents": 519
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1497
+                  "chargeInCents": 1557
                 }
               ]
             }
@@ -4295,11 +4593,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 499
+                  "chargeInCents": 519
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1497
+                  "chargeInCents": 1557
                 }
               ]
             },
@@ -4308,11 +4606,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 623
+                  "chargeInCents": 648
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1870
+                  "chargeInCents": 1945
                 }
               ]
             },
@@ -4321,11 +4619,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 860
+                  "chargeInCents": 895
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2582
+                  "chargeInCents": 2685
                 }
               ]
             },
@@ -4334,11 +4632,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1012
+                  "chargeInCents": 1053
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3038
+                  "chargeInCents": 3159
                 }
               ]
             },
@@ -4347,11 +4645,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1203
+                  "chargeInCents": 1251
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3609
+                  "chargeInCents": 3753
                 }
               ]
             },
@@ -4360,11 +4658,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1225
+                  "chargeInCents": 1274
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3675
+                  "chargeInCents": 3822
                 }
               ]
             },
@@ -4373,11 +4671,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1225
+                  "chargeInCents": 1274
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3675
+                  "chargeInCents": 3822
                 }
               ]
             }
@@ -4398,11 +4696,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 385
+                  "chargeInCents": 400
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1155
+                  "chargeInCents": 1201
                 }
               ]
             },
@@ -4411,11 +4709,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 727
+                  "chargeInCents": 756
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2181
+                  "chargeInCents": 2269
                 }
               ]
             },
@@ -4424,11 +4722,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 746
+                  "chargeInCents": 776
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2240
+                  "chargeInCents": 2329
                 }
               ]
             },
@@ -4437,11 +4735,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 880
+                  "chargeInCents": 915
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2641
+                  "chargeInCents": 2747
                 }
               ]
             },
@@ -4450,11 +4748,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 880
+                  "chargeInCents": 915
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2641
+                  "chargeInCents": 2747
                 }
               ]
             },
@@ -4463,11 +4761,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1206
+                  "chargeInCents": 1254
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3618
+                  "chargeInCents": 3763
                 }
               ]
             },
@@ -4476,11 +4774,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1225
+                  "chargeInCents": 1274
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3675
+                  "chargeInCents": 3822
                 }
               ]
             },
@@ -4489,11 +4787,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1225
+                  "chargeInCents": 1274
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3675
+                  "chargeInCents": 3822
                 }
               ]
             },
@@ -4502,11 +4800,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1225
+                  "chargeInCents": 1274
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3675
+                  "chargeInCents": 3822
                 }
               ]
             },
@@ -4515,11 +4813,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1225
+                  "chargeInCents": 1274
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3675
+                  "chargeInCents": 3822
                 }
               ]
             },
@@ -4528,11 +4826,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1225
+                  "chargeInCents": 1274
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3675
+                  "chargeInCents": 3822
                 }
               ]
             },
@@ -4541,11 +4839,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1225
+                  "chargeInCents": 1274
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3675
+                  "chargeInCents": 3822
                 }
               ]
             }
@@ -4566,11 +4864,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 385
+                  "chargeInCents": 400
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1155
+                  "chargeInCents": 1201
                 }
               ]
             },
@@ -4579,11 +4877,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 727
+                  "chargeInCents": 756
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2181
+                  "chargeInCents": 2269
                 }
               ]
             },
@@ -4592,11 +4890,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 746
+                  "chargeInCents": 776
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2240
+                  "chargeInCents": 2329
                 }
               ]
             },
@@ -4605,11 +4903,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 880
+                  "chargeInCents": 915
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2641
+                  "chargeInCents": 2747
                 }
               ]
             },
@@ -4618,11 +4916,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 880
+                  "chargeInCents": 915
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2641
+                  "chargeInCents": 2747
                 }
               ]
             },
@@ -4631,11 +4929,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1206
+                  "chargeInCents": 1254
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3618
+                  "chargeInCents": 3763
                 }
               ]
             },
@@ -4644,11 +4942,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1225
+                  "chargeInCents": 1274
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3675
+                  "chargeInCents": 3822
                 }
               ]
             },
@@ -4657,11 +4955,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1225
+                  "chargeInCents": 1274
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3675
+                  "chargeInCents": 3822
                 }
               ]
             },
@@ -4670,11 +4968,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1225
+                  "chargeInCents": 1274
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3675
+                  "chargeInCents": 3822
                 }
               ]
             },
@@ -4683,11 +4981,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1225
+                  "chargeInCents": 1274
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3675
+                  "chargeInCents": 3822
                 }
               ]
             },
@@ -4696,11 +4994,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1225
+                  "chargeInCents": 1274
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3675
+                  "chargeInCents": 3822
                 }
               ]
             },
@@ -4709,11 +5007,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 1225
+                  "chargeInCents": 1274
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 3675
+                  "chargeInCents": 3822
                 }
               ]
             }
@@ -4754,11 +5052,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 581
+                  "chargeInCents": 604
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1744
+                  "chargeInCents": 1814
                 }
               ]
             },
@@ -4767,11 +5065,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 601
+                  "chargeInCents": 625
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1803
+                  "chargeInCents": 1876
                 }
               ]
             },
@@ -4780,11 +5078,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 737
+                  "chargeInCents": 767
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2213
+                  "chargeInCents": 2302
                 }
               ]
             }
@@ -4815,11 +5113,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 385
+                  "chargeInCents": 400
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1155
+                  "chargeInCents": 1201
                 }
               ]
             },
@@ -4828,11 +5126,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 385
+                  "chargeInCents": 400
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1155
+                  "chargeInCents": 1201
                 }
               ]
             }
@@ -4883,11 +5181,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 880
+                  "chargeInCents": 915
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2641
+                  "chargeInCents": 2747
                 }
               ]
             },
@@ -4896,11 +5194,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 880
+                  "chargeInCents": 915
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2641
+                  "chargeInCents": 2747
                 }
               ]
             },
@@ -4909,11 +5207,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 737
+                  "chargeInCents": 767
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2213
+                  "chargeInCents": 2302
                 }
               ]
             }
@@ -4944,11 +5242,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 746
+                  "chargeInCents": 776
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2240
+                  "chargeInCents": 2329
                 }
               ]
             },
@@ -4957,11 +5255,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 746
+                  "chargeInCents": 776
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2240
+                  "chargeInCents": 2329
                 }
               ]
             },
@@ -4970,11 +5268,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 601
+                  "chargeInCents": 625
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 1803
+                  "chargeInCents": 1876
                 }
               ]
             }
@@ -5005,11 +5303,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 880
+                  "chargeInCents": 915
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2641
+                  "chargeInCents": 2747
                 }
               ]
             },
@@ -5018,11 +5316,11 @@
               "charge": [
                 {
                   "vehicleClass": "A",
-                  "chargeInCents": 880
+                  "chargeInCents": 915
                 },
                 {
                   "vehicleClass": "B",
-                  "chargeInCents": 2641
+                  "chargeInCents": 2747
                 }
               ]
             }
