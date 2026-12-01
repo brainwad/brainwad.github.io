@@ -1,0 +1,48 @@
+name: Update tolls.json
+
+on:
+  schedule:
+    # Sydney tolls update quarterly on Jan 1, Apr 1, Jul 1, and Oct 1.
+    # Runs at 02:00 UTC (12:00 AEST / 13:00 AEDT) on the 1st and 3rd of each
+    # quarter (the 3rd acts as a fallback in case TfNSW publishes slightly late).
+    - cron: '0 2 1,3 1,4,7,10 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-tolls:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch latest tolls data
+        env:
+          TFNSW_API_KEY: ${{ secrets.TFNSW_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "$TFNSW_API_KEY" ]; then
+            echo "Error: TFNSW_API_KEY secret is not set." >&2
+            exit 1
+          fi
+          curl -fsSL \
+            -H "Accept: application/json" \
+            -H "Authorization: apikey ${TFNSW_API_KEY}" \
+            "https://api.transport.nsw.gov.au/v2/roads/toll_calc/data" \
+            -o /tmp/tolls_raw.json
+          jq -e '.motorways | type == "array" and length > 0' /tmp/tolls_raw.json > /dev/null
+          jq . /tmp/tolls_raw.json | perl -pe 'chomp if eof' > tolls.json
+
+      - name: Commit and push if changed
+        run: |
+          if git diff --quiet -- tolls.json; then
+            echo "No changes to tolls.json."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tolls.json
+          git commit -m "Latest tolls"
+          git push
