@@ -114,10 +114,12 @@
                 <input class="big-button" type="button" value="⇅" onclick="stop(); reverse(); go()">
                 <input class="big-button" type="button" value="✕" onclick="stop();">
                 <br>
-                ⌛$<input id=hour-cost value="70" min="0" type=number style="width:3.6em"
-                    onchange="render_efficient_frontier(/*force=*/true)">/hr
-                ⛽$<input id=fuel-cost value="1.90" min="0" type=number step="0.01" style="width:4.1em"
-                    onchange="render_efficient_frontier(/*force=*/true)">/L
+                <span style="white-space:nowrap">⌛$<input id=hour-cost value="70" min="0" type=number style="width:3.6em"
+                    onchange="render_efficient_frontier(/*force=*/true)">/hr</span>
+                <span style="white-space:nowrap">⛽$<input id=fuel-cost value="1.90" min="0" type=number step="0.01" style="width:4.1em"
+                    onchange="render_efficient_frontier(/*force=*/true)">/L</span>
+                <span style="white-space:nowrap" title="Tolls already paid this week (towards $50 weekly cap; resets Mondays)">🛣️$<input id=weekly-toll value="0" min="0" step="1" type=number style="width:3.4em"
+                    onchange="render_efficient_frontier(/*force=*/true)">/$50</span>
                 <input type="button" value="⚙️" onclick="api_key_prompt()">
             </form>
             <p id=progress></p>
@@ -172,10 +174,53 @@
                 localStorage.setItem("tolls-" + e.target.id, e.target.value);
             }
         }
+        function get_sydney_week_key(now = new Date()) {
+            const parts = new Intl.DateTimeFormat('en-CA', {
+                timeZone: 'Australia/Sydney',
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+            }).formatToParts(now);
+            let year = 0;
+            let month = 0;
+            let day = 0;
+            for (const part of parts) {
+                if (part.type === 'year') year = Number(part.value);
+                if (part.type === 'month') month = Number(part.value);
+                if (part.type === 'day') day = Number(part.value);
+            }
+            const sydney_date = new Date(Date.UTC(year, month - 1, day));
+            const days_since_monday = (sydney_date.getUTCDay() + 6) % 7;
+            sydney_date.setUTCDate(sydney_date.getUTCDate() - days_since_monday);
+            return sydney_date.toISOString().slice(0, 10);
+        }
+        function load_weekly_toll_from_local_storage() {
+            const saved_value = localStorage.getItem("tolls-weekly-toll");
+            const saved_week = localStorage.getItem("tolls-weekly-toll-week");
+            const input = document.getElementById("weekly-toll");
+            if (saved_week === get_sydney_week_key() && saved_value !== null && saved_value !== "") {
+                input.value = saved_value;
+            } else {
+                localStorage.removeItem("tolls-weekly-toll");
+                localStorage.removeItem("tolls-weekly-toll-week");
+                input.value = "0";
+            }
+        }
+        function save_weekly_toll_to_local_storage(e) {
+            if (e.target.value !== "") {
+                localStorage.setItem("tolls-weekly-toll", e.target.value);
+                localStorage.setItem("tolls-weekly-toll-week", get_sydney_week_key());
+            } else {
+                localStorage.removeItem("tolls-weekly-toll");
+                localStorage.removeItem("tolls-weekly-toll-week");
+            }
+        }
         set_value_from_local_storage("hour-cost");
         set_value_from_local_storage("fuel-cost");
+        load_weekly_toll_from_local_storage();
         document.getElementById("hour-cost").addEventListener("change", save_value_to_local_storage)
         document.getElementById("fuel-cost").addEventListener("change", save_value_to_local_storage)
+        document.getElementById("weekly-toll").addEventListener("change", save_weekly_toll_to_local_storage)
 
         function api_key_prompt() {
             const prev = localStorage.getItem("HERE_API_KEY");
@@ -217,6 +262,7 @@
         const GANTRY_CLUSTER_DISTANCE_M = 550;
         const MIN_REFINEMENT_FRONTIER_GAP = 1.0;
         const MIN_REFINEMENT_ROAD_TOLL = 1.5;
+        const WEEKLY_TOLL_CAP = 50;
 
         var from = null;
         var to = null;
@@ -875,6 +921,20 @@
                 !(toll_road.name == "Westconnex" && (toll_road.entry == "Iron Cove Link Tunnel" || toll_road.exit == "Iron Cove Link Tunnel"));
         }
 
+        function get_weekly_toll_spent() {
+            const el = document.getElementById("weekly-toll");
+            const val = el ? el.valueAsNumber : 0;
+            return Number.isFinite(val) && val > 0 ? val : 0;
+        }
+
+        function calculate_effective_toll(route, weekly_toll_spent) {
+            const cap_remaining = Math.max(0, WEEKLY_TOLL_CAP - weekly_toll_spent);
+            const capped_eligible_toll = Math.min(route.cap_eligible_toll, cap_remaining);
+            route.weekly_cap_rebate = route.cap_eligible_toll - capped_eligible_toll;
+            route.toll = capped_eligible_toll + route.non_cap_toll;
+            return route.toll;
+        }
+
         function calculate_tolls(route) {
             let toll_roads = [];
             let last_roadName = null;
@@ -921,10 +981,16 @@
                 toll_roads.push(current_toll_road);
             }
             route.toll_roads = toll_roads;
+            route.cap_eligible_toll = 0;
+            route.non_cap_toll = 0;
+            route.raw_toll = 0;
+            route.weekly_cap_rebate = 0;
             route.toll = 0;
             route.has_unrecognized_toll_road = false;
             for (var road of toll_roads) {
                 let motorway_toll_data = null;
+                road.cap_eligible = true;
+                road.m5_cashback = 0;
                 try {
                     switch (road.name) {
                         case "Bradfield Hwy":
@@ -964,7 +1030,12 @@
                             break;
                         case "South Western Mtwy":
                             motorway_toll_data = get_toll_data_for("M5");
-                            road.toll = get_fixed_toll_at(motorway_toll_data, infer_fixed_gantry(motorway_toll_data, road).gantryRef);
+                            road.full_toll = get_fixed_toll_at(motorway_toll_data, infer_fixed_gantry(motorway_toll_data, road).gantryRef);
+                            const full_cents = Math.round(road.full_toll * 100);
+                            const cashback_cents = Math.round(full_cents / 1.1);
+                            road.m5_cashback = cashback_cents / 100;
+                            road.toll = (full_cents - cashback_cents) / 100;
+                            road.cap_eligible = false;
                             break;
                         case "Sydney Harbour Tunnel":
                             motorway_toll_data = get_toll_data_for("SHT");
@@ -995,11 +1066,17 @@
                     console.warn("Failed to calculate toll for", road.name, e);
                 }
                 if (road.toll) {
-                    route.toll += road.toll;
+                    if (road.cap_eligible) {
+                        route.cap_eligible_toll += road.toll;
+                    } else {
+                        route.non_cap_toll += road.toll;
+                    }
                     road.whole_avoid_segments = get_whole_road_avoid_segments(road, motorway_toll_data);
                     road.trim_avoid_segments = get_trim_avoid_segments(road, motorway_toll_data);
                 }
             }
+            route.raw_toll = route.cap_eligible_toll + route.non_cap_toll;
+            calculate_effective_toll(route, get_weekly_toll_spent());
         }
 
         // Fuel efficiency curves (mph => mpg) for various road slopes for a compact (gasoline) car.
@@ -1104,8 +1181,10 @@
             if (route.avoid.features || route.summary.duration >= best_toll_free_duration) {
                 return;
             }
+            const cap_remaining = Math.max(0, WEEKLY_TOLL_CAP - get_weekly_toll_spent());
             for (const road of route.toll_roads) {
                 if (!road.toll || !road.whole_avoid_segments || !road.whole_avoid_segments.length) continue;
+                if (road.cap_eligible && cap_remaining === 0) continue;
                 const segments = merge_sorted_segments(route.avoid.segments, road.whole_avoid_segments);
                 if (segments.length > MAX_AVOID_SEGMENTS) {
                     skipped_requests += 1;
@@ -1130,6 +1209,7 @@
             if (coarse_queue.length > 0 || coarse_in_flight > 0) {
                 return;
             }
+            const cap_remaining = Math.max(0, WEEKLY_TOLL_CAP - get_weekly_toll_spent());
             for (let i = 0; i < frontier_routes.length; i++) {
                 const route = frontier_routes[i];
                 if (route.avoid.features || route.toll <= 0 || route.summary.duration >= best_toll_free_duration) {
@@ -1146,6 +1226,9 @@
                 }
                 for (const road of route.toll_roads) {
                     if (!road.toll || road.toll < MIN_REFINEMENT_ROAD_TOLL || !road.trim_avoid_segments || !road.trim_avoid_segments.length) {
+                        continue;
+                    }
+                    if (road.cap_eligible && cap_remaining === 0) {
                         continue;
                     }
                     for (const trim_segs of road.trim_avoid_segments) {
@@ -1330,7 +1413,9 @@
             if (!routes.length) return;
             const fuel_cost = document.getElementById("fuel-cost").valueAsNumber;
             const time_cost = document.getElementById("hour-cost").valueAsNumber / 3600;
+            const weekly_toll_spent = get_weekly_toll_spent();
             for (let route of routes) {
+                calculate_effective_toll(route, weekly_toll_spent);
                 route.fuel_cost = route.fuel * fuel_cost;
                 route.time_cost = route.summary.duration * time_cost;
                 route.money_cost = route.fuel_cost + route.toll;
@@ -1382,6 +1467,21 @@
             map.getViewModel().setLookAtData({ bounds: bounding_box });
         }
 
+        function format_toll_breakdown(route) {
+            if (!route.raw_toll) return "";
+            const lines = route.toll_roads
+                .filter(x => !!x.toll)
+                .map(x => {
+                    const label = is_fixed_rate_tollway(x.name) ? x.name : [x.entry, x.name, x.exit].join(" › ");
+                    const cashback_note = x.m5_cashback ? ` (-$${x.m5_cashback.toFixed(2)} cashback)` : "";
+                    return `${label} · $${x.toll.toFixed(2)}${cashback_note}`;
+                });
+            if (route.weekly_cap_rebate >= 0.005) {
+                lines.push(`$${WEEKLY_TOLL_CAP} weekly cap · -$${route.weekly_cap_rebate.toFixed(2)}`);
+            }
+            return lines.join("<br>");
+        }
+
         function render_result(route) {
             var li = document.createElement("li");
             li.className = `rank${route.cost_rank}`;
@@ -1414,10 +1514,7 @@
                 `${(route.summary.length / 1000).toFixed(1)}km · ` +
                 `${route.fuel.toFixed(2)}L` +
                 // TODO `<br>via ${route.label.join(", ")}` +
-                `<br><small>${(route.toll ? route.toll_roads : [])
-                    .filter(x => !!x.toll)
-                    .map(x => `${is_fixed_rate_tollway(x.name) ? x.name : [x.entry, x.name, x.exit].join(" › ")} · ` +
-                        `\$${x.toll.toFixed(2)}`).join("<br>")}</small>`
+                `<br><small>${format_toll_breakdown(route)}</small>`
             document.getElementById("results").appendChild(li);
         }
 
