@@ -116,8 +116,10 @@
                 <br>
                 <span style="white-space:nowrap">⌛$<input id=hour-cost value="70" min="0" type=number style="width:3.6em"
                     onchange="render_efficient_frontier(/*force=*/true)">/hr</span>
-                <span style="white-space:nowrap">⛽$<input id=fuel-cost value="1.90" min="0" type=number step="0.01" style="width:4.1em"
-                    onchange="render_efficient_frontier(/*force=*/true)">/L</span>
+                <span style="white-space:nowrap"><input id="vehicle-type" type="button" value="⛽" title="Switch to electric car"
+                    onclick="toggle_vehicle_type()"><span id="petrol-cost-input">$<input id=fuel-cost value="1.90" min="0" type=number step="0.01" style="width:4.1em"
+                    onchange="render_efficient_frontier(/*force=*/true)">/L</span><span id="ev-cost-input" hidden>$<input id=kwh-cost value="0.30" min="0" type=number step="0.01" style="width:4.1em"
+                    onchange="render_efficient_frontier(/*force=*/true)">/kWh</span></span>
                 <span style="white-space:nowrap" title="Tolls already paid this week (towards $50 weekly cap; resets Mondays)">🛣️$<input id=weekly-toll value="0" min="0" step="1" type=number style="width:3.4em"
                     onchange="render_efficient_frontier(/*force=*/true)">/$50</span>
                 <input type="button" value="⚙️" onclick="api_key_prompt()">
@@ -215,12 +217,41 @@
                 localStorage.removeItem("tolls-weekly-toll-week");
             }
         }
+        var vehicle_type = "petrol";
+        function is_ev_mode() {
+            return vehicle_type === "ev";
+        }
+        function apply_vehicle_type(type) {
+            vehicle_type = type === "ev" ? "ev" : "petrol";
+            const toggle_btn = document.getElementById("vehicle-type");
+            const petrol_input = document.getElementById("petrol-cost-input");
+            const ev_input = document.getElementById("ev-cost-input");
+            if (is_ev_mode()) {
+                toggle_btn.value = "⚡";
+                toggle_btn.title = "Switch to petrol car";
+                petrol_input.setAttribute("hidden", "");
+                ev_input.removeAttribute("hidden");
+            } else {
+                toggle_btn.value = "⛽";
+                toggle_btn.title = "Switch to electric car";
+                ev_input.setAttribute("hidden", "");
+                petrol_input.removeAttribute("hidden");
+            }
+        }
+        function toggle_vehicle_type() {
+            apply_vehicle_type(is_ev_mode() ? "petrol" : "ev");
+            localStorage.setItem("tolls-vehicle-type", vehicle_type);
+            render_efficient_frontier(/*force=*/true);
+        }
         set_value_from_local_storage("hour-cost");
         set_value_from_local_storage("fuel-cost");
+        set_value_from_local_storage("kwh-cost");
+        apply_vehicle_type(localStorage.getItem("tolls-vehicle-type"));
         load_weekly_toll_from_local_storage();
-        document.getElementById("hour-cost").addEventListener("change", save_value_to_local_storage)
-        document.getElementById("fuel-cost").addEventListener("change", save_value_to_local_storage)
-        document.getElementById("weekly-toll").addEventListener("change", save_weekly_toll_to_local_storage)
+        document.getElementById("hour-cost").addEventListener("change", save_value_to_local_storage);
+        document.getElementById("fuel-cost").addEventListener("change", save_value_to_local_storage);
+        document.getElementById("kwh-cost").addEventListener("change", save_value_to_local_storage);
+        document.getElementById("weekly-toll").addEventListener("change", save_weekly_toll_to_local_storage);
 
         function api_key_prompt() {
             const prev = localStorage.getItem("HERE_API_KEY");
@@ -1129,6 +1160,81 @@
             }
         }
 
+        // Longitudinal physics-based EV energy consumption model for a compact/midsize BEV.
+        // Sources:
+        // - HERE Routing API v8 Physical Consumption Model for EVs:
+        //   https://docs.here.com/routing/docs/routing-v8-consumption-ev-physical
+        // - Fiori, Ahn & Rakha (2016), "Power-based electric vehicle energy consumption model:
+        //   Model development and validation", Applied Energy 168: 257-268
+        //   (https://doi.org/10.1016/j.apenergy.2016.01.097)
+        // Includes ~10% AC wall-to-battery charging loss (EPA/ADAC convention) so kWh matches billed $/kWh.
+        const EV_ENERGY_MODEL = {
+            mass_kg: 1750,       // ~1650 kg curb + 100 kg driver/load
+            cd_a: 0.65,          // drag coefficient (~0.27) * frontal area (~2.4 m^2)
+            c_rr: 0.010,         // rolling resistance coefficient on asphalt
+            air_density: 1.225,  // kg/m^3 at 15 C, sea level
+            gravity: 9.81,       // m/s^2
+            eta_drive: 0.84,     // battery-to-wheel drivetrain efficiency
+            eta_regen: 0.65,     // wheel-to-battery regenerative braking efficiency
+            aux_power_w: 800,    // base electronics (~350 W) + moderate climate control (~450 W)
+            eta_charge: 0.90,    // AC wall-to-battery charging efficiency (~10% charging loss)
+        };
+
+        function get_span_altitude_diff(spans, index) {
+            const span = spans[index];
+            if (!span.shape || span.shape.length < 3) return 0;
+            const start_alt = span.shape[2];
+            let end_alt = span.shape[span.shape.length - 1];
+            for (let k = index + 1; k < spans.length; k++) {
+                if (spans[k].shape && spans[k].shape.length >= 3) {
+                    end_alt = spans[k].shape[2];
+                    break;
+                }
+            }
+            return end_alt - start_alt;
+        }
+
+        function calculate_ev_energy(route) {
+            let total_battery_j = 0;
+            let prev_speed = 0;
+            for (let i = 0; i < route.spans.length; i++) {
+                const span = route.spans[i];
+                const length = span.length || 0;
+                const speed = (span.dynamicSpeedInfo && span.dynamicSpeedInfo.trafficSpeed)
+                    ? span.dynamicSpeedInfo.trafficSpeed
+                    : (span.dynamicSpeedInfo && span.dynamicSpeedInfo.baseSpeed)
+                        ? span.dynamicSpeedInfo.baseSpeed
+                        : (span.duration > 0 && length > 0 ? length / span.duration : 0);
+                const duration = (span.duration > 0)
+                    ? span.duration
+                    : (speed > 0 && length > 0 ? length / speed : 0);
+                if (length > 0 && speed > 0) {
+                    const altitude_diff = get_span_altitude_diff(route.spans, i);
+                    const cos_theta = length / Math.hypot(length, altitude_diff);
+                    const e_air = 0.5 * EV_ENERGY_MODEL.air_density * EV_ENERGY_MODEL.cd_a * speed * speed * length;
+                    const e_rol = EV_ENERGY_MODEL.mass_kg * EV_ENERGY_MODEL.gravity * EV_ENERGY_MODEL.c_rr * cos_theta * length;
+                    const e_pot = EV_ENERGY_MODEL.mass_kg * EV_ENERGY_MODEL.gravity * altitude_diff;
+                    const e_kin = 0.5 * EV_ENERGY_MODEL.mass_kg * (speed * speed - prev_speed * prev_speed);
+                    const e_wheel = e_air + e_rol + e_pot + e_kin;
+                    const e_drive = e_wheel >= 0
+                        ? e_wheel / EV_ENERGY_MODEL.eta_drive
+                        : e_wheel * EV_ENERGY_MODEL.eta_regen;
+                    total_battery_j += e_drive;
+                    prev_speed = speed;
+                }
+                if (duration > 0) {
+                    total_battery_j += EV_ENERGY_MODEL.aux_power_w * duration;
+                }
+            }
+            if (prev_speed > 0) {
+                const final_decel_j = -0.5 * EV_ENERGY_MODEL.mass_kg * prev_speed * prev_speed;
+                total_battery_j += final_decel_j * EV_ENERGY_MODEL.eta_regen;
+            }
+            const battery_kwh = Math.max(0, total_battery_j / 3.6e6);
+            route.energy = battery_kwh / EV_ENERGY_MODEL.eta_charge;
+            return route.energy;
+        }
+
         function merge_sorted_segments(existing_segments, added_segments) {
             const merged = new Set(existing_segments || []);
             for (const seg of added_segments) {
@@ -1293,6 +1399,7 @@
             }
             calculate_tolls(route);
             calculate_fuel(route);
+            calculate_ev_energy(route);
             if (route.toll === 0 && !route.has_unrecognized_toll_road && route.summary.duration < best_toll_free_duration) {
                 best_toll_free_duration = route.summary.duration;
             }
@@ -1409,14 +1516,21 @@
             }
         }
 
+        function get_energy_unit_cost() {
+            const el = document.getElementById(is_ev_mode() ? "kwh-cost" : "fuel-cost");
+            const val = el ? el.valueAsNumber : 0;
+            return Number.isFinite(val) && val > 0 ? val : 0;
+        }
+
         function render_efficient_frontier(force = false) {
             if (!routes.length) return;
-            const fuel_cost = document.getElementById("fuel-cost").valueAsNumber;
+            const energy_unit_cost = get_energy_unit_cost();
+            const ev_mode = is_ev_mode();
             const time_cost = document.getElementById("hour-cost").valueAsNumber / 3600;
             const weekly_toll_spent = get_weekly_toll_spent();
             for (let route of routes) {
                 calculate_effective_toll(route, weekly_toll_spent);
-                route.fuel_cost = route.fuel * fuel_cost;
+                route.fuel_cost = (ev_mode ? (route.energy || 0) : route.fuel) * energy_unit_cost;
                 route.time_cost = route.summary.duration * time_cost;
                 route.money_cost = route.fuel_cost + route.toll;
                 route.cost = route.money_cost + route.time_cost;
@@ -1512,7 +1626,7 @@
                 `${((route.summary.duration - route.summary.baseDuration) / 60).toFixed(0)}) · ` +
                 `$${(route.money_cost).toFixed(2)} · ` +
                 `${(route.summary.length / 1000).toFixed(1)}km · ` +
-                `${route.fuel.toFixed(2)}L` +
+                `${is_ev_mode() ? `${route.energy.toFixed(2)}kWh` : `${route.fuel.toFixed(2)}L`}` +
                 // TODO `<br>via ${route.label.join(", ")}` +
                 `<br><small>${format_toll_breakdown(route)}</small>`
             document.getElementById("results").appendChild(li);
